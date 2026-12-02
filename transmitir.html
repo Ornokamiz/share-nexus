@@ -10,7 +10,7 @@
   <meta name="referrer" content="no-referrer" />
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; media-src 'self' blob:; connect-src 'self' https://0.peerjs.com wss://0.peerjs.com; base-uri 'self'; form-action 'none'; object-src 'none';" />
   <link rel="icon" href="favicon.svg" type="image/svg+xml" />
-  <link rel="stylesheet" href="styles.css?v=3" />
+  <link rel="stylesheet" href="styles.css?v=4" />
   <link rel="stylesheet" href="transmitir.css?v=3" />
   <link rel="stylesheet" href="efeitos.css?v=1" />
   <script src="config.js?v=3" defer></script>
@@ -29,6 +29,7 @@
     <nav class="nav" aria-label="Navegação principal">
       <a href="index.html#seguranca">Segurança</a>
       <a href="#tx-como">Como funciona</a>
+      <a href="index.html#suporte">Suporte</a>
       <a href="index.html#duvidas">Dúvidas</a>
     </nav>
     <div class="topbar-actions">
@@ -91,8 +92,8 @@
         <div class="tx-form" id="form-viewer" role="tabpanel" aria-labelledby="tab-viewer" hidden>
           <label class="tx-field">
             <span>Código da sala</span>
-            <input id="tx-codigo" type="text" inputmode="text" autocapitalize="characters" spellcheck="false"
-                   maxlength="20" placeholder="SNX-XXXX-XXXX" />
+            <input id="tx-codigo" type="text" inputmode="numeric" autocapitalize="off" spellcheck="false"
+                   maxlength="200" placeholder="Ex.: 482 913" />
           </label>
           <label class="tx-field">
             <span>Seu nome (opcional)</span>
@@ -102,7 +103,7 @@
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m10 9 5 3-5 3V9Z"/><circle cx="12" cy="12" r="9"/></svg>
             Assistir transmissão
           </button>
-          <p class="tx-hint">Peça o código para quem está transmitindo. Também funciona colando o link completo da sala.</p>
+          <p class="tx-hint">Peça o código de 6 números para quem está transmitindo. Também funciona colando o link completo da sala.</p>
         </div>
 
       </div>
@@ -127,7 +128,7 @@
         <div class="tx-codigo-area">
           <div class="tx-codigo-info">
             <small>código da sala</small>
-            <code id="tx-codigo-grande">SNX-XXXX-XXXX</code>
+            <code id="tx-codigo-grande">000 000</code>
           </div>
           <div class="tx-codigo-botoes">
             <button class="btn btn-ghost btn-small" type="button" id="btn-copiar-codigo">copiar código</button>
@@ -149,7 +150,7 @@
           <div class="tx-sala-titulo">
             <span class="tx-dot" aria-hidden="true"></span>
             <div>
-              <b id="tx-sala-nome">Sala SNX-XXXX-XXXX</b>
+              <b id="tx-sala-nome">Sala 000 000</b>
               <small id="tx-status-assistir">conectando…</small>
             </div>
           </div>
@@ -200,7 +201,7 @@
             <span class="step-num">02</span>
             <div class="step-ic"><svg viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7 0l2-2a5 5 0 0 0-7-7l-1.2 1.2"/><path d="M14 11a5 5 0 0 0-7 0l-2 2a5 5 0 0 0 7 7l1.2-1.2"/></svg></div>
             <h3>Mande o código</h3>
-            <p>Um código curto <code>SNX-XXXX-XXXX</code> ou o link pronto. Cole no Discord, no WhatsApp ou onde quiser.</p>
+            <p>Um código curto de <b>6 números</b>, como <code>482 913</code>, ou o link pronto. Cole no Discord, no WhatsApp ou onde quiser.</p>
           </article>
           <article class="step">
             <span class="step-num">03</span>
@@ -291,6 +292,7 @@
         <b>Projeto</b>
         <a href="https://github.com/OrnokamizZ/share-nexus" target="_blank" rel="noopener noreferrer" data-repo>GitHub</a>
         <a href="https://github.com/OrnokamizZ/share-nexus/releases/latest" target="_blank" rel="noopener noreferrer" data-releases>Releases</a>
+        <a href="https://discord.gg/codenexus" target="_blank" rel="noopener noreferrer" data-discord>Discord</a>
       </div>
     </div>
     <div class="wrap footer-bottom">
@@ -302,6 +304,6 @@
   <script src="config.js?v=3"></script>
   <script src="efeitos.js?v=1"></script>
   <script src="vendor/peerjs.min.js"></script>
-  <script src="transmitir.js?v=3"></script>
+  <script src="transmitir.js?v=4"></script>
 </body>
 </html>

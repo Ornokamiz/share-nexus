@@ -8,14 +8,14 @@
   <meta name="referrer" content="no-referrer" />
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'none'; base-uri 'self'; form-action 'none'; object-src 'none';" />
   <title>Share Nexus — compartilhe sua tela sem conta (Windows)</title>
-  <meta name="description" content="Compartilhe sua tela de graça, sem conta e sem configurar servidor. Modo LAN direto e online entre Brasil e Portugal. Windows 10/11, portátil com hash SHA-256 verificável." />
+  <meta name="description" content="Compartilhe sua tela de graça, sem conta e sem configurar servidor. Modo LAN direto e online para qualquer lugar do mundo. Windows 10/11, portátil com hash SHA-256 verificável." />
   <meta property="og:title" content="Share Nexus — compartilhe sua tela sem conta" />
-  <meta property="og:description" content="LAN direta ou online Brasil ↔ Portugal. Um código, zero cadastro e nenhum IP na tela. Windows 10/11." />
+  <meta property="og:description" content="LAN direta ou online para qualquer lugar do mundo. Um código, zero cadastro e nenhum IP na tela. Windows 10/11." />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://ornokamizz.github.io/share-nexus/" />
   <link rel="canonical" href="https://ornokamizz.github.io/share-nexus/" />
   <link rel="icon" href="favicon.svg" type="image/svg+xml" />
-  <link rel="stylesheet" href="styles.css?v=3" />
+  <link rel="stylesheet" href="styles.css?v=4" />
   <link rel="stylesheet" href="efeitos.css?v=1" />
   <script src="config.js?v=3" defer></script>
   <script src="efeitos.js?v=1" defer></script>
@@ -53,6 +53,7 @@
       <a href="#recursos">Recursos</a>
       <a href="#modos">Modos</a>
       <a href="transmitir.html">Transmitir</a>
+      <a href="#suporte">Suporte</a>
       <a href="#duvidas">Dúvidas</a>
     </nav>
     <a class="btn btn-primary btn-small" href="#baixar">
@@ -70,7 +71,7 @@
           <h1>Sua tela na outra ponta,<br /><em>sem conta e sem complicação.</em></h1>
           <p class="lead">
             Compartilhe a tela entre Windows na mesma rede (<b>LAN</b>) ou pela internet,
-            inclusive <b>Brasil ↔ Portugal</b>. Um código, zero cadastro e nenhum IP
+            com qualquer pessoa <b>no mundo todo</b>. Um código, zero cadastro e nenhum IP
             aparecendo na tela.
           </p>
           <div class="hero-actions">
@@ -93,7 +94,7 @@
         </div>
 
         <div class="hero-visual">
-          <div class="app-window" role="img" aria-label="Prévia do Share Nexus transmitindo uma tela entre Brasil e Portugal, com duas pessoas na sala e qualidade 720p a 30 fps">
+          <div class="app-window" role="img" aria-label="Prévia do Share Nexus transmitindo uma tela para outra pessoa, com duas pessoas na sala e qualidade 720p a 30 fps">
             <div class="app-bar">
               <span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span>
               <span class="app-title">Share Nexus</span>
@@ -103,11 +104,11 @@
               <aside class="app-side">
                 <div class="app-user">
                   <span class="avatar">A</span>
-                  <div><b>Ana</b><small>anfitriã · Brasil</small></div>
+                  <div><b>Ana</b><small>anfitriã · online</small></div>
                 </div>
                 <div class="side-label">PESSOAS · 2</div>
                 <div class="person"><span class="avatar small purple">A</span> Ana <i class="dot-live"></i></div>
-                <div class="person"><span class="avatar small green">B</span> Bruno · Portugal</div>
+                <div class="person"><span class="avatar small green">B</span> Bruno · convidado</div>
                 <div class="side-spacer"></div>
                 <div class="side-cta"><svg class="ico" aria-hidden="true"><use href="#i-monitor"/></svg> Compartilhar tela</div>
               </aside>
@@ -121,8 +122,8 @@
                     <div class="code-line"><span class="ln">1</span><span class="kw">const</span> galera = <span class="fn">conectar</span>(<span class="str">'NX-7K2M4-P9XQ1'</span>);</div>
                     <div class="code-line"><span class="ln">2</span>galera.<span class="fn">compartilharTela</span>({</div>
                     <div class="code-line"><span class="ln">3</span>&nbsp;&nbsp;modo: <span class="str">'online'</span>,</div>
-                    <div class="code-line"><span class="ln">4</span>&nbsp;&nbsp;de: <span class="str">'Brasil'</span>,</div>
-                    <div class="code-line"><span class="ln">5</span>&nbsp;&nbsp;para: <span class="str">'Portugal'</span>,</div>
+                    <div class="code-line"><span class="ln">4</span>&nbsp;&nbsp;de: <span class="str">'aqui'</span>,</div>
+                    <div class="code-line"><span class="ln">5</span>&nbsp;&nbsp;para: <span class="str">'qualquer lugar'</span>,</div>
                     <div class="code-line"><span class="ln">6</span>&nbsp;&nbsp;conta: <span class="kw">null</span></div>
                     <div class="code-line"><span class="ln">7</span>});</div>
                     <div class="cursor" aria-hidden="true"></div>
@@ -142,7 +143,7 @@
           </div>
           <div class="float-card f-right">
             <span class="float-ic purple"><svg class="ico" aria-hidden="true"><use href="#i-globe"/></svg></span>
-            <div><b>Brasil ↔ Portugal</b><small>online por código</small></div>
+            <div><b>Mundo todo</b><small>online por código</small></div>
           </div>
         </div>
       </div>
@@ -285,8 +286,8 @@
           </article>
           <article class="card">
             <span class="ico-box"><svg class="ico" aria-hidden="true"><use href="#i-globe"/></svg></span>
-            <h3>Brasil ↔ Portugal</h3>
-            <p>Online por código, de qualquer lugar com internet. Ideal para quem está longe.</p>
+            <h3>Online no mundo todo</h3>
+            <p>Conecte qualquer pessoa com internet, em qualquer país. Ideal para quem está longe.</p>
           </article>
           <article class="card">
             <span class="ico-box"><svg class="ico" aria-hidden="true"><use href="#i-gauge"/></svg></span>
@@ -338,13 +339,13 @@
             <h3>Sala online</h3>
             <p>Para qualquer distância. A sala usa um servidor público do Jitsi, sem conta e sem login.</p>
             <div class="route online" aria-hidden="true">
-              <span class="node">Brasil</span>
+              <span class="node">Você</span>
               <span class="route-line"></span>
-              <span class="node">Portugal</span>
+              <span class="node">Convidado</span>
               <span class="route-note">internet</span>
             </div>
             <ul class="mini">
-              <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg> Código <code>NX-XXXXX-XXXXX</code></li>
+              <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg> Código curto da sala</li>
               <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg> Ninguém vê o IP do outro</li>
               <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg> Não precisa abrir porta no roteador</li>
             </ul>
@@ -421,6 +422,38 @@
       </div>
     </section>
 
+    <section class="section" id="suporte">
+      <div class="wrap">
+        <div class="support-panel">
+          <div class="support-copy">
+            <span class="eyebrow">Suporte e comunidade</span>
+            <h2>Precisa de ajuda? Chama no Discord.</h2>
+            <p>
+              O servidor <b>Code Nexus</b> é o ponto de encontro para tirar dúvidas,
+              resolver avisos do Windows e acompanhar as novidades do Share Nexus.
+            </p>
+            <ul class="support-list">
+              <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg> Ajuda com instalação, firewall e SmartScreen</li>
+              <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg> Suporte em tempo real com a comunidade</li>
+              <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg> Avisos de novas versões e novidades</li>
+              <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg> Reportar bugs e sugerir melhorias</li>
+            </ul>
+          </div>
+          <div class="support-discord">
+            <svg class="discord-logo" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M20.317 4.37a19.79 19.79 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.056 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028c.462-.63.874-1.295 1.226-1.994a.076.076 0 0 0-.041-.106 13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128c.126-.094.252-.192.372-.291a.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.099.246.197.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.03zM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418z"/>
+            </svg>
+            <b>Code Nexus no Discord</b>
+            <small>Entre, pergunte e ajude outras pessoas. É grátis e aberto.</small>
+            <a class="btn btn-discord" href="https://discord.gg/codenexus" target="_blank" rel="noopener noreferrer" data-discord>
+              <svg class="ico" aria-hidden="true"><use href="#i-chat"/></svg>
+              Entrar no Discord
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <section class="section section-alt" id="duvidas">
       <div class="wrap narrow">
         <div class="section-head">
@@ -445,8 +478,8 @@
           <p>Porque o executável não tem certificado de assinatura digital, que custa dinheiro e exige cadastro. Se você baixou deste site e o hash SHA-256 confere, clique em <b>Mais informações → Executar assim mesmo</b>.</p>
         </details>
         <details class="faq">
-          <summary>Funciona entre Brasil e Portugal?</summary>
-          <p>Funciona. O modo online foi feito para longas distâncias: os dois lados precisam apenas de internet. A qualidade depende da conexão de quem transmite e de quem assiste.</p>
+          <summary>Funciona com qualquer pessoa no mundo?</summary>
+          <p>Funciona. O modo online foi feito para longas distâncias: os dois lados precisam apenas de internet, em qualquer país. A qualidade depende da conexão de quem transmite e de quem assiste.</p>
         </details>
         <details class="faq">
           <summary>Preciso abrir portas no roteador?</summary>
@@ -506,6 +539,7 @@
         <a href="#modos">Modos</a>
         <a href="#como-funciona">Como funciona</a>
         <a href="transmitir.html">Transmitir no navegador</a>
+        <a href="#suporte">Suporte</a>
         <a href="#baixar">Download</a>
       </nav>
       <nav class="footer-col" aria-label="Confiança">
@@ -519,13 +553,14 @@
         <b>Projeto</b>
         <a href="https://github.com/OrnokamizZ/share-nexus" target="_blank" rel="noopener noreferrer" data-repo>GitHub</a>
         <a href="https://github.com/OrnokamizZ/share-nexus/releases/latest" target="_blank" rel="noopener noreferrer" data-releases>Releases</a>
+        <a href="https://discord.gg/codenexus" target="_blank" rel="noopener noreferrer" data-discord>Discord</a>
         <a href="https://github.com/OrnokamizZ/share-nexus/releases/latest/download/SHA256SUMS.txt" rel="noopener noreferrer" data-download="hashes">Hashes</a>
       </nav>
     </div>
     <div class="wrap footer-bottom">
       <span>© <span id="ano">2026</span> Share Nexus</span>
       <span>Sem cookies · sem analytics · sem rastreio</span>
-      <span>Feito para comunidades · Brasil ↔ Portugal</span>
+      <span>Feito para comunidades · mundo todo</span>
     </div>
   </footer>
 </body>

@@ -7,8 +7,8 @@
 
   const $ = (id) => document.getElementById(id);
   const sfx = window.SNX_EFEITOS || null;
-  const ALFABETO = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
   const PREFIXO = 'sharenexus-';
+  const TAMANHO_CODIGO = 6;
   const PRESETS = {
     auto: { rotulo: '720p · 10 fps (leve)', largura: 1280, altura: 720, fps: 10, bitrate: 1200000 },
     hd1080: { rotulo: '1080p · 60 fps', largura: 1920, altura: 1080, fps: 60, bitrate: 6000000 },
@@ -57,10 +57,13 @@
   }
 
   function gerarCodigo() {
-    const bytes = crypto.getRandomValues(new Uint8Array(8));
-    let chave = '';
-    for (const b of bytes) chave += ALFABETO[b % ALFABETO.length];
-    return `SNX-${chave.slice(0, 4)}-${chave.slice(4, 8)}`;
+    // 6 números, sem começar com zero para ninguém perder o primeiro dígito.
+    const bytes = crypto.getRandomValues(new Uint32Array(1));
+    return String(100000 + (bytes[0] % 900000));
+  }
+
+  function codigoVisivel(codigo) {
+    return /^\d{6}$/.test(codigo) ? `${codigo.slice(0, 3)} ${codigo.slice(3)}` : codigo;
   }
 
   function normalizarCodigo(bruto) {
@@ -76,9 +79,15 @@
         return '';
       }
     }
+
+    // Formato novo: 6 números, com ou sem espaço.
+    const digitos = valor.replace(/\D/g, '');
+    if (digitos.length === TAMANHO_CODIGO) return digitos;
+
+    // Formato antigo SNX-XXXX-XXXX continua aceito para não quebrar links.
     const letras = valor.toUpperCase().replace(/[^A-Z0-9]/g, '').replace(/^SNX/, '');
-    if (letras.length !== 8) return '';
-    return `SNX-${letras.slice(0, 4)}-${letras.slice(4)}`;
+    if (letras.length === 8) return `SNX-${letras.slice(0, 4)}-${letras.slice(4)}`;
+    return '';
   }
 
   const idDoCodigo = (codigo) => PREFIXO + codigo.replace(/-/g, '').toLowerCase();
@@ -146,7 +155,7 @@
     $('tx-painel').hidden = true;
     $('tx-assistir').hidden = true;
     $('tx-sala').hidden = false;
-    $('tx-codigo-grande').textContent = codigo;
+    $('tx-codigo-grande').textContent = codigoVisivel(codigo);
     $('tx-sala-qualidade').textContent = PRESETS[estado.qualidade].rotulo;
     atualizarEspectadores();
     if (sfx) sfx.salaPronta();
@@ -156,7 +165,7 @@
     $('tx-painel').hidden = true;
     $('tx-sala').hidden = true;
     $('tx-assistir').hidden = false;
-    $('tx-sala-nome').textContent = `Sala ${codigo}`;
+    $('tx-sala-nome').textContent = `Sala ${codigoVisivel(codigo)}`;
     $('tx-assistir-qualidade').textContent = 'aguardando vídeo';
     const espera = $('tx-espera');
     espera.hidden = false;
@@ -355,7 +364,7 @@
       const tipo = erro && erro.type;
       if (tipo === 'unavailable-id' && tentativa < 2) {
         estado.codigo = gerarCodigo();
-        $('tx-codigo-grande').textContent = estado.codigo;
+        $('tx-codigo-grande').textContent = codigoVisivel(estado.codigo);
         try { peer.destroy(); } catch {}
         abrirPeerHost(tentativa + 1);
         return;
@@ -439,7 +448,7 @@
     if (estado.papel) return;
     const codigo = normalizarCodigo(codigoBruto);
     if (!codigo) {
-      mensagem('Código inválido. Ele tem o formato SNX-XXXX-XXXX, como no link que você recebeu.', 'erro');
+      mensagem('Código inválido. Ele tem 6 números, como 482913 — ou cole o link completo da sala.', 'erro');
       $('tx-codigo').focus();
       if (sfx) sfx.falhou();
       return;

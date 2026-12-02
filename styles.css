@@ -487,6 +487,42 @@ code.hash {
 .download-small { margin: 14px 0 0 !important; color: var(--muted) !important; font-size: 11.5px !important; }
 .download-small a { color: #c9bfff; border-bottom: 1px solid rgba(124, 92, 255, 0.35); }
 
+/* ---------- suporte / discord ---------- */
+.support-panel {
+  display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.65fr);
+  gap: 30px; align-items: center;
+  padding: 38px; border-radius: 26px;
+  border: 1px solid rgba(88, 101, 242, 0.26);
+  background:
+    radial-gradient(560px 300px at 100% 0%, rgba(88, 101, 242, 0.16), transparent 65%),
+    radial-gradient(520px 260px at 0% 100%, rgba(124, 92, 255, 0.1), transparent 70%),
+    rgba(12, 12, 22, 0.8);
+  box-shadow: 0 28px 80px rgba(0, 0, 0, 0.4);
+}
+.support-copy h2 { margin: 0 0 10px; font-size: clamp(25px, 2.6vw, 34px); line-height: 1.15; }
+.support-copy p { margin: 0 0 18px; max-width: 560px; color: #b5b2c6; font-size: 14.5px; line-height: 1.65; }
+.support-list {
+  list-style: none; margin: 0; padding: 0;
+  display: grid; grid-template-columns: 1fr 1fr; gap: 9px 20px;
+}
+.support-list li { display: flex; align-items: flex-start; gap: 8px; color: #cfcbdd; font-size: 12.5px; line-height: 1.5; }
+.support-list .ico { width: 15px; height: 15px; flex: none; margin-top: 2px; color: var(--green); stroke-width: 2.4; }
+.support-discord {
+  display: flex; flex-direction: column; align-items: center; gap: 10px;
+  padding: 26px 22px; border-radius: 20px; text-align: center;
+  border: 1px solid rgba(88, 101, 242, 0.32);
+  background: linear-gradient(160deg, rgba(88, 101, 242, 0.14), rgba(88, 101, 242, 0.04));
+}
+.discord-logo { width: 46px; height: 46px; color: #aab4ff; filter: drop-shadow(0 8px 20px rgba(88, 101, 242, 0.45)); }
+.support-discord b { font-size: 14px; }
+.support-discord small { max-width: 240px; color: #a8a5b9; font-size: 11.5px; line-height: 1.55; }
+.support-discord .btn { width: 100%; max-width: 260px; margin-top: 6px; }
+.btn-discord {
+  background: linear-gradient(135deg, #5865f2 0%, #4752c4 100%);
+  box-shadow: 0 12px 34px rgba(88, 101, 242, 0.32), inset 0 1px rgba(255, 255, 255, 0.18);
+}
+.btn-discord:hover { box-shadow: 0 16px 44px rgba(88, 101, 242, 0.48), inset 0 1px rgba(255, 255, 255, 0.22); }
+
 /* ---------- rodapé ---------- */
 .footer { border-top: 1px solid var(--line); background: rgba(6, 6, 12, 0.72); padding: 52px 0 26px; }
 .footer-grid { display: grid; grid-template-columns: 1.7fr 1fr 1fr 1fr; gap: 34px; }
@@ -505,7 +541,7 @@ code.hash {
 .reveal.visible { opacity: 1; transform: none; }
 
 /* evita que conteúdo longo (hash, comando) estique colunas de grid */
-.hero-grid > *, .trust-grid > *, .security-grid > *, .smart-card > *, .cards > *, .modes > *, .steps > *, .req-grid > *, .footer-grid > *, .panel, .hash-card, .cmd { min-width: 0; }
+.hero-grid > *, .trust-grid > *, .security-grid > *, .smart-card > *, .cards > *, .modes > *, .steps > *, .req-grid > *, .support-panel > *, .footer-grid > *, .panel, .hash-card, .cmd { min-width: 0; }
 .cmd code { max-width: 100%; }
 
 /* ---------- responsivo ---------- */
@@ -518,6 +554,7 @@ code.hash {
 }
 @media (max-width: 980px) {
   .hero-grid { grid-template-columns: 1fr; gap: 54px; }
+  .support-panel { grid-template-columns: 1fr; gap: 24px; }
   .hero-copy { max-width: 720px; }
   .hero-visual { width: min(620px, 100%); margin: 0 auto; }
   .f-left { left: -8px; } .f-right { right: -8px; }
@@ -531,6 +568,9 @@ code.hash {
 }
 @media (max-width: 760px) {
   .wrap, .narrow { width: min(100% - 32px, 1160px); }
+  .support-panel { padding: 26px 18px; border-radius: 21px; }
+  .support-list { grid-template-columns: 1fr; }
+  .support-discord { padding: 22px 16px; }
   .topbar { padding: 11px 16px; gap: 12px; }
   .topbar-actions .btn-ghost { display: none; }
   .topbar .btn-small { padding: 0 12px; }
