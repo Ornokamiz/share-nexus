@@ -154,7 +154,15 @@
     $('tx-assistir').hidden = false;
     $('tx-sala-nome').textContent = `Sala ${codigo}`;
     $('tx-assistir-qualidade').textContent = 'aguardando vídeo';
-    $('tx-espera').hidden = false;
+    const espera = $('tx-espera');
+    espera.hidden = false;
+    espera.classList.remove('toque');
+    const spinner = espera.querySelector('.tx-spinner');
+    if (spinner) spinner.hidden = false;
+    const titulo = espera.querySelector('b');
+    if (titulo) titulo.textContent = 'Conectando à transmissão…';
+    const dica = espera.querySelector('small');
+    if (dica) dica.textContent = 'Isso costuma levar só alguns segundos.';
   }
 
   function atualizarEspectadores() {
@@ -500,10 +508,33 @@
 
   function mostrarRemoto(stream, call) {
     const video = $('tx-remoto');
+    const espera = $('tx-espera');
     video.srcObject = stream;
     video.muted = true;
-    video.play().catch(() => {});
-    $('tx-espera').hidden = true;
+
+    const pedirToque = () => {
+      espera.hidden = false;
+      espera.classList.add('toque');
+      const spinner = espera.querySelector('.tx-spinner');
+      if (spinner) spinner.hidden = true;
+      const titulo = espera.querySelector('b');
+      if (titulo) titulo.textContent = 'Toque para assistir';
+      const dica = espera.querySelector('small');
+      if (dica) dica.textContent = 'Seu navegador precisa de um toque para liberar o vídeo.';
+    };
+    const tocar = () => {
+      const tentativa = video.play();
+      if (tentativa && typeof tentativa.then === 'function') {
+        tentativa.then(() => { espera.hidden = true; }).catch(pedirToque);
+      }
+    };
+    video.addEventListener('click', tocar);
+    espera.addEventListener('click', tocar);
+    tocar();
+    setTimeout(() => {
+      if (video.paused) pedirToque();
+    }, 1200);
+
     definirStatus('recebendo vídeo ao vivo');
 
     const trilha = stream.getVideoTracks()[0];
