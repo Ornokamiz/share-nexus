@@ -164,6 +164,97 @@
 .btn-danger:hover { background: rgba(255, 95, 87, .2); border-color: rgba(255, 95, 87, .45); }
 .btn-danger svg { fill: currentColor; stroke: none; }
 
+/* grade de participantes e controles de mídia */
+.tx-sala { width: min(1120px, 100%); }
+.tx-grid {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 12px; margin-bottom: 16px;
+}
+.tx-tile {
+  position: relative; min-width: 0; overflow: hidden;
+  border: 1px solid rgba(124, 92, 255, .24); border-radius: 16px;
+  background: #05050a;
+}
+.tx-tile-local { border-color: rgba(61, 220, 151, .28); }
+.tx-tile-media { position: relative; aspect-ratio: 16 / 9; overflow: hidden; background: #05050a; }
+.tx-tile-video {
+  position: absolute; inset: 0; width: 100%; height: 100%;
+  object-fit: contain; background: #05050a; display: block;
+}
+.tx-tile-video[hidden] { display: none; }
+.tx-tile-camera { object-fit: cover; }
+.tx-tile-local .tx-tile-camera { transform: scaleX(-1); }
+.tx-tile.tem-tela .tx-tile-camera {
+  position: absolute; right: 10px; bottom: 10px; left: auto; top: auto;
+  width: 28%; height: 28%; z-index: 3;
+  border: 1px solid rgba(255, 255, 255, .25); border-radius: 10px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, .6);
+}
+.tx-tile.so-camera .tx-tile-camera { object-fit: cover; }
+.tx-tile-vazio {
+  position: absolute; inset: 0; display: grid; place-content: center; justify-items: center; gap: 8px;
+  color: #8c89a2; background: radial-gradient(420px 220px at 50% 0%, rgba(124, 92, 255, .12), transparent 70%);
+}
+.tx-tile-vazio[hidden] { display: none; }
+.tx-tile-avatar {
+  width: 56px; height: 56px; display: grid; place-items: center; border-radius: 50%;
+  color: #fff; font-size: 22px; font-weight: 700;
+  background: linear-gradient(140deg, #7c5cff, #4b8bff);
+  box-shadow: 0 10px 28px rgba(124, 92, 255, .32);
+}
+.tx-tile-vazio small { font-size: 11px; }
+.tx-tile-badges {
+  position: absolute; left: 10px; top: 10px; z-index: 4;
+  display: flex; flex-wrap: wrap; gap: 5px;
+}
+.tx-badge {
+  padding: 3px 7px; border-radius: 6px; font-size: 9px; letter-spacing: .08em; text-transform: uppercase;
+  color: #e8e5f5; background: rgba(8, 8, 14, .74); border: 1px solid rgba(255, 255, 255, .16);
+}
+.tx-badge[hidden] { display: none; }
+.tx-badge-tela { color: #d9d0ff; border-color: rgba(124, 92, 255, .4); }
+.tx-badge-camera { color: #c7f5e5; border-color: rgba(61, 220, 151, .35); }
+.tx-badge-mic { color: #ffd6e4; border-color: rgba(255, 107, 157, .3); }
+.tx-badge-mic.off { color: #9b98ad; border-color: rgba(255, 255, 255, .12); }
+.tx-tile-full {
+  position: absolute; right: 10px; top: 10px; z-index: 5;
+  width: 30px; height: 30px; display: grid; place-items: center;
+  border-radius: 8px; border: 1px solid rgba(255, 255, 255, .18);
+  background: rgba(8, 8, 14, .74); color: #dcd8ea; cursor: pointer;
+}
+.tx-tile-full:hover { background: rgba(124, 92, 255, .26); }
+.tx-tile-full svg {
+  width: 15px; height: 15px; fill: none; stroke: currentColor;
+  stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round;
+}
+.tx-tile-info {
+  display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  padding: 8px 12px; background: rgba(9, 9, 16, .92);
+}
+.tx-tile-info b {
+  min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+  color: #e8e5f2; font-size: 12px;
+}
+.tx-tile-info small { color: #8a879c; font-size: 10px; white-space: nowrap; }
+.tx-tile:fullscreen {
+  display: flex; flex-direction: column; border: 0; border-radius: 0; background: #000;
+}
+.tx-tile:fullscreen .tx-tile-media { flex: 1; aspect-ratio: auto; }
+.tx-tile:fullscreen .tx-tile-info { padding: 12px 18px; }
+
+.tx-controles { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
+.tx-controle { gap: 8px; }
+.tx-controle.ativo {
+  background: rgba(61, 220, 151, .14);
+  border-color: rgba(61, 220, 151, .42);
+  color: #c9ffe8;
+}
+.tx-controle.ativo svg { color: var(--green); }
+.tx-sair { margin-left: auto; }
+.tx-dica-mobile { margin: 12px 0 0; color: #85829a; font-size: 11.5px; line-height: 1.6; }
+.tx-dica-mobile b { color: #cfcbdd; }
+.tx-tile-audio { display: none; }
+
 .tx-requisitos {
   width: min(980px, 100%); margin: 20px auto 0;
   display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 22px;
@@ -203,6 +294,10 @@
   .tx-codigo-botoes .btn { flex: 1; }
   .tx-sala-acoes .btn { flex: 1 1 auto; }
   .tx-form .btn-xl { width: 100%; }
+  .tx-grid { grid-template-columns: 1fr; }
+  .tx-controle { flex: 1 1 calc(50% - 4px); justify-content: center; }
+  .tx-sair { flex: 1 1 100%; margin-left: 0; }
+  .tx-tile-full { width: 34px; height: 34px; }
 }
 @media (max-width: 560px) {
   .topbar-actions .btn-ghost { display: none; }

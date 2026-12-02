@@ -5,13 +5,13 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="theme-color" content="#05050a" />
   <title>Transmitir tela no navegador — Share Nexus</title>
-  <meta name="description" content="Compartilhe sua tela direto do navegador, sem instalar e sem conta. Crie um código, mande para a pessoa e comece a transmitir em segundos." />
+  <meta name="description" content="Crie uma sala no navegador e compartilhe tela, câmera e microfone com até 8 pessoas, sem instalar e sem conta. Código de 6 números, no PC ou no celular." />
   <meta name="robots" content="index,follow" />
   <meta name="referrer" content="no-referrer" />
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; media-src 'self' blob:; connect-src 'self' https://0.peerjs.com wss://0.peerjs.com; base-uri 'self'; form-action 'none'; object-src 'none';" />
   <link rel="icon" href="favicon.svg" type="image/svg+xml" />
   <link rel="stylesheet" href="styles.css?v=4" />
-  <link rel="stylesheet" href="transmitir.css?v=3" />
+  <link rel="stylesheet" href="transmitir.css?v=4" />
   <link rel="stylesheet" href="efeitos.css?v=1" />
   <script src="config.js?v=3" defer></script>
   <script src="app.js?v=3" defer></script>
@@ -48,7 +48,8 @@
         <span class="pill"><i></i> direto do navegador · sem instalar</span>
         <h1>Transmita sua tela<br /><em>agora, sem instalar nada.</em></h1>
         <p class="lead">
-          Crie uma sala, mande o código e a outra pessoa assiste pelo navegador.
+          Crie uma sala, mande o código e a galera entra pelo navegador.
+          Várias pessoas podem compartilhar tela, câmera e microfone ao mesmo tempo.
           Sem conta, sem plugin e sem servidor para configurar.
         </p>
       </div>
@@ -60,7 +61,7 @@
         <div class="tx-tabs" role="tablist" aria-label="Escolha o que você quer fazer">
           <button type="button" role="tab" data-modo="host" id="tab-host" aria-selected="true" aria-controls="form-host" tabindex="0">
             <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="13" rx="2.5"/><path d="M8 21h8M12 17v4"/></svg>
-            Transmitir minha tela
+            Criar uma sala
           </button>
           <button type="button" role="tab" data-modo="viewer" id="tab-viewer" aria-selected="false" aria-controls="form-viewer" tabindex="-1">
             <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="12" rx="2.5"/><path d="m10 9 5 3-5 3V9Z"/></svg>
@@ -84,9 +85,9 @@
           </label>
           <button class="btn btn-primary btn-xl" type="button" id="btn-iniciar">
             <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="13" rx="2.5"/><path d="M8 21h8M12 17v4"/></svg>
-            Escolher tela e transmitir
+            Criar sala e entrar
           </button>
-          <p class="tx-hint">O navegador vai pedir qual tela ou janela compartilhar. Você pode parar a qualquer momento.</p>
+          <p class="tx-hint">Você entra sem liberar câmera ou tela. Depois é só ligar o que quiser compartilhar, na hora.</p>
         </div>
 
         <div class="tx-form" id="form-viewer" role="tabpanel" aria-labelledby="tab-viewer" hidden>
@@ -101,9 +102,9 @@
           </label>
           <button class="btn btn-primary btn-xl" type="button" id="btn-assistir">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m10 9 5 3-5 3V9Z"/><circle cx="12" cy="12" r="9"/></svg>
-            Assistir transmissão
+            Entrar na sala
           </button>
-          <p class="tx-hint">Peça o código de 6 números para quem está transmitindo. Também funciona colando o link completo da sala.</p>
+          <p class="tx-hint">Peça o código de 6 números ou o link. Dentro da sala você também pode compartilhar tela, câmera e microfone.</p>
         </div>
 
       </div>
@@ -113,17 +114,14 @@
           <div class="tx-sala-titulo">
             <span class="tx-dot" aria-hidden="true"></span>
             <div>
-              <b>Você está transmitindo</b>
-              <small id="tx-sala-qualidade">720p · 10 fps</small>
+              <b id="tx-sala-nome">Sala 000 000</b>
+              <small id="tx-sala-qualidade">conectando…</small>
             </div>
           </div>
-          <span class="tx-viewers" id="tx-espectadores">ninguém assistindo ainda</span>
+          <span class="tx-viewers" id="tx-espectadores">1 pessoa na sala</span>
         </div>
 
-        <div class="tx-stage">
-          <video id="tx-preview" autoplay playsinline muted></video>
-          <span class="tx-live-badge"><i></i> ao vivo</span>
-        </div>
+        <div class="tx-grid" id="tx-grid" aria-label="Pessoas na sala"></div>
 
         <div class="tx-codigo-area">
           <div class="tx-codigo-info">
@@ -136,50 +134,62 @@
           </div>
         </div>
 
-        <div class="tx-sala-acoes">
-          <button class="btn btn-danger" type="button" id="btn-parar">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="7" width="10" height="10" rx="2"/></svg>
-            Parar transmissão
+        <div class="tx-controles" role="group" aria-label="Controles da sala">
+          <button class="btn btn-ghost tx-controle" type="button" id="btn-tela" aria-pressed="false">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="13" rx="2.5"/><path d="M8 21h8M12 17v4"/></svg>
+            <span id="btn-tela-texto">Compartilhar tela</span>
           </button>
-          <a class="btn btn-ghost" href="index.html#baixar">Prefiro o app</a>
-        </div>
-      </div>
-
-      <div class="tx-card tx-watch" id="tx-assistir" hidden>
-        <div class="tx-sala-head">
-          <div class="tx-sala-titulo">
-            <span class="tx-dot" aria-hidden="true"></span>
-            <div>
-              <b id="tx-sala-nome">Sala 000 000</b>
-              <small id="tx-status-assistir">conectando…</small>
-            </div>
-          </div>
-          <span class="tx-viewers" id="tx-assistir-qualidade">aguardando vídeo</span>
-        </div>
-
-        <div class="tx-stage" id="tx-stage-remoto">
-          <video id="tx-remoto" autoplay playsinline muted></video>
-          <div class="tx-espera" id="tx-espera">
-            <span class="tx-spinner" aria-hidden="true"></span>
-            <b>Conectando à transmissão…</b>
-            <small>Isso costuma levar só alguns segundos.</small>
-          </div>
-        </div>
-
-        <div class="tx-sala-acoes">
-          <button class="btn btn-ghost" type="button" id="btn-som">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4Z"/><path d="M17 9.5a4 4 0 0 1 0 5"/></svg>
+          <button class="btn btn-ghost tx-controle" type="button" id="btn-camera" aria-pressed="false">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="13" height="12" rx="2.5"/><path d="m16 10 5-3v10l-5-3"/></svg>
+            <span id="btn-camera-texto">Ligar câmera</span>
+          </button>
+          <button class="btn btn-ghost tx-controle" type="button" id="btn-mic" aria-pressed="false">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3M9 21h6"/></svg>
+            <span id="btn-mic-texto">Ativar microfone</span>
+          </button>
+          <button class="btn btn-ghost tx-controle" type="button" id="btn-som" aria-pressed="false">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4Z"/><path d="M17 9.5a4 4 0 0 1 0 5M19.5 7a8 8 0 0 1 0 10"/></svg>
             <span id="btn-som-texto">Ativar som</span>
           </button>
-          <button class="btn btn-ghost" type="button" id="btn-tela-cheia">Tela cheia</button>
-          <button class="btn btn-danger" type="button" id="btn-sair">Sair da sala</button>
+          <button class="btn btn-danger tx-sair" type="button" id="btn-sair">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+            <span id="btn-sair-texto">Sair da sala</span>
+          </button>
         </div>
+
+        <p class="tx-dica-mobile">No celular, <b>Tela</b> usa o compartilhamento do sistema (Android 10+). Se o navegador não abrir, use a <b>Câmera</b>.</p>
       </div>
 
+      <template id="tx-tile-modelo">
+        <article class="tx-tile">
+          <div class="tx-tile-media">
+            <video class="tx-tile-video tx-tile-tela" autoplay playsinline muted></video>
+            <video class="tx-tile-video tx-tile-camera" autoplay playsinline muted></video>
+            <audio class="tx-tile-audio" autoplay></audio>
+            <div class="tx-tile-vazio">
+              <span class="tx-tile-avatar">?</span>
+              <small>sem vídeo</small>
+            </div>
+            <div class="tx-tile-badges">
+              <span class="tx-badge tx-badge-tela" hidden>Tela</span>
+              <span class="tx-badge tx-badge-camera" hidden>Câmera</span>
+              <span class="tx-badge tx-badge-mic">Mic mudo</span>
+            </div>
+            <button class="tx-tile-full" type="button" aria-label="Ver em tela cheia">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3H3v5M16 3h5v5M8 21H3v-5M16 21h5v-5"/></svg>
+            </button>
+          </div>
+          <footer class="tx-tile-info">
+            <b class="tx-tile-nome">Convidado</b>
+            <small class="tx-tile-papel">na sala</small>
+          </footer>
+        </article>
+      </template>
+
       <div class="tx-requisitos" aria-label="Requisitos">
-        <span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8.5 12 2.5 2.5 4.5-4.5"/></svg> Chrome, Edge ou Firefox no PC</span>
-        <span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-4.2 7-10V5.5L12 3 5 5.5V11c0 5.8 7 10 7 10Z"/><path d="m9 12 2 2 4-4"/></svg> Sem conta e sem instalação</span>
-        <span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7.5A2.5 2.5 0 0 1 6.5 5h11A2.5 2.5 0 0 1 20 7.5v7a2.5 2.5 0 0 1-2.5 2.5H13l-4.2 3v-3H6.5A2.5 2.5 0 0 1 4 14.5v-7Z"/></svg> Assistir funciona até no celular</span>
+        <span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8.5 12 2.5 2.5 4.5-4.5"/></svg> Chrome, Edge, Firefox ou Safari atualizado</span>
+        <span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-4.2 7-10V5.5L12 3 5 5.5V11c0 5.8 7 10 7 10Z"/><path d="m9 12 2 2 4-4"/></svg> Sem conta, sem instalação e até 8 pessoas</span>
+        <span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7.5A2.5 2.5 0 0 1 6.5 5h11A2.5 2.5 0 0 1 20 7.5v7a2.5 2.5 0 0 1-2.5 2.5H13l-4.2 3v-3H6.5A2.5 2.5 0 0 1 4 14.5v-7Z"/></svg> Tela, câmera e mic no PC e no celular</span>
       </div>
     </section>
 
@@ -194,20 +204,20 @@
           <article class="step">
             <span class="step-num">01</span>
             <div class="step-ic"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="13" rx="2.5"/><path d="M8 21h8M12 17v4"/></svg></div>
-            <h3>Escolha a tela</h3>
-            <p>Clique em <b>Transmitir minha tela</b> e escolha a tela inteira, uma janela ou uma aba do navegador.</p>
+            <h3>Crie a sala</h3>
+            <p>Escolha seu nome e clique em <b>Criar sala</b>. Você entra sem liberar câmera ou tela — ligue quando quiser.</p>
           </article>
           <article class="step">
             <span class="step-num">02</span>
-            <div class="step-ic"><svg viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7 0l2-2a5 5 0 0 0-7-7l-1.2 1.2"/><path d="M14 11a5 5 0 0 0-7 0l-2 2a5 5 0 0 0 7 7l1.2-1.2"/></svg></div>
-            <h3>Mande o código</h3>
-            <p>Um código curto de <b>6 números</b>, como <code>482 913</code>, ou o link pronto. Cole no Discord, no WhatsApp ou onde quiser.</p>
+            <div class="step-ic"><svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3M9 21h6"/></svg></div>
+            <h3>Ligue o que quiser</h3>
+            <p>Tela, câmera e microfone têm botões próprios. Cada pessoa da sala pode compartilhar ao mesmo tempo.</p>
           </article>
           <article class="step">
             <span class="step-num">03</span>
             <div class="step-ic"><svg viewBox="0 0 24 24"><path d="m10 9 5 3-5 3V9Z"/><circle cx="12" cy="12" r="9"/></svg></div>
-            <h3>A pessoa assiste</h3>
-            <p>Ela abre este site, cola o código e vê a sua tela na hora — no PC ou no celular, sem instalar nada.</p>
+            <h3>Chame a galera</h3>
+            <p>Mande o código de <b>6 números</b> ou o link. Até 8 pessoas entram pelo navegador, no PC ou no celular.</p>
           </article>
         </div>
       </div>
@@ -230,9 +240,9 @@
         <ul class="tx-lista">
           <li><b>Sem conta.</b> Nada de login, e-mail ou cartão.</li>
           <li><b>Conexão direta quando possível.</b> O vídeo vai de navegador para navegador; se a rede bloquear, um relay aberto entra no meio.</li>
-          <li><b>Uma tela por sala.</b> Quem transmite é uma pessoa; os outros assistem.</li>
+          <li><b>Várias telas ao mesmo tempo.</b> Cada pessoa pode ligar tela, câmera e microfone. Os vídeos aparecem em grade.</li>
           <li><b>Sem gravação.</b> Nada fica salvo depois que a sala fecha.</li>
-          <li><b>Celular só assiste.</b> Compartilhar a tela é coisa de navegador no computador.</li>
+          <li><b>Celular também compartilha.</b> Assistir funciona em qualquer celular. Compartilhar tela depende do navegador — no Chrome do Android 10+ costuma funcionar; no iPhone, use a câmera ou o app.</li>
         </ul>
       </div>
     </section>
@@ -245,7 +255,15 @@
         </div>
         <details class="faq" open>
           <summary>Preciso instalar alguma coisa?</summary>
-          <p>Para transmitir, não — só um navegador de computador atualizado (Chrome, Edge ou Firefox). Para assistir, qualquer navegador, inclusive no celular.</p>
+          <p>Não. Basta um navegador atualizado. Câmera e microfone só são liberados se você tocar nos botões correspondentes; a tela só é capturada quando você escolhe o que compartilhar.</p>
+        </details>
+        <details class="faq">
+          <summary>Dá para várias pessoas compartilharem ao mesmo tempo?</summary>
+          <p>Sim. A sala aceita até 8 pessoas, e cada uma pode ligar tela, câmera e microfone. Os vídeos aparecem em grade e você pode abrir qualquer um em tela cheia.</p>
+        </details>
+        <details class="faq">
+          <summary>Funciona no celular para compartilhar?</summary>
+          <p>Assistir e usar câmera/microfone funciona nos navegadores atuais. Compartilhar a tela depende do sistema: no Chrome do Android 10 ou mais novo costuma funcionar; no iPhone, o Safari pode não liberar a captura de tela — nesse caso use a câmera ou o app para Windows.</p>
         </details>
         <details class="faq">
           <summary>Qual a diferença para o app?</summary>
@@ -257,7 +275,7 @@
         </details>
         <details class="faq">
           <summary>Quanta internet isso usa?</summary>
-          <p>O vídeo vai direto para cada pessoa que assiste. Em 720p a 10 fps o consumo é baixo; em 1080p a 60 fps sobe bastante. O preset econômico existe justamente para redes mais fracas.</p>
+          <p>Cada vídeo ligado é enviado para cada pessoa da sala. Em 720p a 10 fps o consumo é baixo; em 1080p a 60 fps sobe bastante, e com várias pessoas compartilhando ao mesmo tempo o total cresce. O preset econômico existe justamente para redes mais fracas.</p>
         </details>
         <details class="faq">
           <summary>Aparece meu IP?</summary>
@@ -304,6 +322,6 @@
   <script src="config.js?v=3"></script>
   <script src="efeitos.js?v=1"></script>
   <script src="vendor/peerjs.min.js"></script>
-  <script src="transmitir.js?v=4"></script>
+  <script src="transmitir.js?v=5"></script>
 </body>
 </html>
