@@ -10,6 +10,18 @@ Os `.exe` têm ~105 MB cada e **não cabem** no plano gratuito do Cloudflare Pag
 - **site** → Cloudflare Pages (grátis, SSL, anti-DDoS e WAF)
 - **downloads** → anexos de uma release do GitHub (grátis, sem limite prático)
 
+## Estado atual (já publicado no GitHub)
+
+- Site: <https://ornokamizz.github.io/share-nexus/>
+- Repositório: <https://github.com/OrnokamizZ/share-nexus>
+- Release com os `.exe`: <https://github.com/OrnokamizZ/share-nexus/releases/latest>
+
+O GitHub Pages já está ligado na branch `main` (raiz). Ele **não aplica** o
+arquivo `_headers`; o site continua funcionando e as páginas levam CSP via
+`<meta>`, mas HSTS/X-Frame-Options/Permissions-Policy completos só valem em
+Cloudflare Pages. Para migrar depois, arraste a pasta `website/` no Cloudflare
+Pages e mantenha os downloads no GitHub.
+
 ---
 
 ## Passo 1 · Suba os arquivos no GitHub Releases
