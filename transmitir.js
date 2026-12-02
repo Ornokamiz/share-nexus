@@ -6,6 +6,7 @@
   'use strict';
 
   const $ = (id) => document.getElementById(id);
+  const sfx = window.SNX_EFEITOS || null;
   const ALFABETO = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
   const PREFIXO = 'sharenexus-';
   const PRESETS = {
@@ -102,8 +103,10 @@
     try {
       await navigator.clipboard.writeText(texto);
       mensagem(`${rotulo} copiado. Agora é só colar para a pessoa.`);
+      if (sfx) sfx.tocar('copiar');
     } catch {
       mensagem(`Não deu para copiar automaticamente. ${rotulo}: ${texto}`, 'erro');
+      if (sfx) sfx.falhou();
     }
   }
 
@@ -146,6 +149,7 @@
     $('tx-codigo-grande').textContent = codigo;
     $('tx-sala-qualidade').textContent = PRESETS[estado.qualidade].rotulo;
     atualizarEspectadores();
+    if (sfx) sfx.salaPronta();
   }
 
   function mostrarAssistir(codigo) {
@@ -378,6 +382,7 @@
     call.on('error', () => removerEspectador(conn.peer));
     limitarBitrate(call);
     atualizarEspectadores();
+    if (sfx) sfx.visitanteEntrou(nomeVisitante);
   }
 
   function limitarBitrate(call) {
@@ -410,6 +415,7 @@
     try { registro.call.close(); } catch {}
     estado.espectadores.delete(peerId);
     atualizarEspectadores();
+    if (sfx && estado.papel === 'host' && !estado.encerrando) sfx.visitanteSaiu(registro.nome);
   }
 
   function encerrarHost(texto) {
@@ -435,10 +441,12 @@
     if (!codigo) {
       mensagem('Código inválido. Ele tem o formato SNX-XXXX-XXXX, como no link que você recebeu.', 'erro');
       $('tx-codigo').focus();
+      if (sfx) sfx.falhou();
       return;
     }
     if (!podeAssistir) {
       mensagem('Seu navegador não consegue assistir por aqui. Tente Chrome, Edge, Firefox ou Safari atualizado.', 'erro');
+      if (sfx) sfx.falhou();
       return;
     }
 
@@ -503,6 +511,7 @@
       trocarAba('viewer');
       limparUrl();
       mensagem(texto, 'erro');
+      if (sfx) sfx.falhou();
     }
   }
 
@@ -536,6 +545,7 @@
     }, 1200);
 
     definirStatus('recebendo vídeo ao vivo');
+    if (sfx) sfx.conectado();
 
     const trilha = stream.getVideoTracks()[0];
     const atualizarQualidade = () => {

@@ -1,0 +1,117 @@
+/* Share Nexus · visual dos efeitos (som, confete, avisos e ondas de clique).
+   Carregado depois de styles.css para poder ajustar os botões. */
+
+.btn { position: relative; overflow: hidden; }
+
+/* Botão de som: fica no canto inferior esquerdo, fora do caminho do conteúdo. */
+.snx-som {
+  position: fixed; left: 18px; bottom: 18px; z-index: 130;
+  width: 44px; height: 44px; display: grid; place-items: center;
+  padding: 0; border-radius: 14px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(10, 10, 18, 0.78);
+  color: #cfc6ff; cursor: pointer;
+  box-shadow: 0 14px 34px rgba(0, 0, 0, 0.42);
+  backdrop-filter: blur(14px) saturate(140%);
+  -webkit-backdrop-filter: blur(14px) saturate(140%);
+  transition: transform 0.16s, border-color 0.16s, color 0.16s, background 0.16s;
+}
+.snx-som:hover {
+  transform: translateY(-2px);
+  border-color: rgba(124, 92, 255, 0.55);
+  background: rgba(18, 16, 34, 0.9);
+  color: #fff;
+}
+.snx-som:focus-visible { outline: 2px solid #9a7cff; outline-offset: 3px; }
+.snx-som[data-ligado="0"] { color: #817e94; }
+.snx-som svg {
+  width: 20px; height: 20px; fill: none; stroke: currentColor;
+  stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round;
+}
+
+/* Avisos animados (entrada de visitante, conexão etc.). */
+.snx-toasts {
+  position: fixed; top: 82px; right: 18px; z-index: 190;
+  display: flex; flex-direction: column; gap: 10px;
+  width: min(340px, calc(100vw - 36px));
+  pointer-events: none;
+}
+.snx-toast {
+  --snx-accent: #9a7cff;
+  display: flex; align-items: flex-start; gap: 11px;
+  padding: 13px 15px; border-radius: 15px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-left: 3px solid var(--snx-accent);
+  background: rgba(12, 12, 22, 0.95);
+  color: #f0eff8;
+  box-shadow: 0 20px 55px rgba(0, 0, 0, 0.58);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  animation: snx-toast-in 0.4s cubic-bezier(0.2, 0.9, 0.3, 1.2) both;
+}
+.snx-toast[data-tipo="entrar"] { --snx-accent: #3ddc97; }
+.snx-toast[data-tipo="erro"] { --snx-accent: #ff6b6b; }
+.snx-toast.saindo { animation: snx-toast-out 0.3s ease forwards; }
+.snx-toast-dot {
+  width: 9px; height: 9px; margin-top: 5px; flex: none;
+  border-radius: 50%; background: var(--snx-accent);
+  box-shadow: 0 0 12px var(--snx-accent);
+}
+.snx-toast-texto { min-width: 0; }
+.snx-toast b { display: block; font-size: 13px; font-weight: 650; line-height: 1.35; }
+.snx-toast small { display: block; margin-top: 2px; color: #a8a5b9; font-size: 11.5px; line-height: 1.45; }
+
+/* Confete da entrada. */
+.snx-festa { position: fixed; inset: 0; z-index: 200; overflow: hidden; pointer-events: none; }
+.snx-festa i {
+  position: absolute; display: block; border-radius: 2px;
+  background: var(--snx-cor, #9a7cff);
+  animation: snx-confete var(--snx-dur, 0.9s) cubic-bezier(0.15, 0.6, 0.4, 1) forwards;
+  will-change: transform, opacity;
+}
+
+/* Pulso no selo de espectadores e clarão no cartão da sala. */
+.snx-pulso { animation: snx-pulso 0.9s cubic-bezier(0.2, 0.8, 0.2, 1); }
+.snx-flash { animation: snx-flash 1.15s ease; }
+
+/* Onda ao clicar nos botões. */
+.snx-ripple {
+  position: absolute; border-radius: 50%; pointer-events: none;
+  background: rgba(255, 255, 255, 0.42);
+  transform: scale(0);
+  animation: snx-onda 0.65s ease-out forwards;
+}
+
+@keyframes snx-toast-in {
+  from { opacity: 0; transform: translateY(-12px) scale(0.96); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+@keyframes snx-toast-out {
+  to { opacity: 0; transform: translateY(-8px) scale(0.97); }
+}
+@keyframes snx-confete {
+  from { opacity: 1; transform: translate(0, 0) rotate(0); }
+  to { opacity: 0; transform: translate(var(--snx-x, 0), var(--snx-y, 120px)) rotate(var(--snx-r, 180deg)); }
+}
+@keyframes snx-pulso {
+  0% { box-shadow: 0 0 0 0 rgba(61, 220, 151, 0.55); border-color: rgba(61, 220, 151, 0.7); }
+  100% { box-shadow: 0 0 0 12px rgba(61, 220, 151, 0); }
+}
+@keyframes snx-flash {
+  0% { box-shadow: 0 0 0 0 rgba(61, 220, 151, 0.42), 0 30px 90px rgba(0, 0, 0, 0.5); }
+  100% { box-shadow: 0 0 0 18px rgba(61, 220, 151, 0), 0 30px 90px rgba(0, 0, 0, 0.5); }
+}
+@keyframes snx-onda {
+  to { transform: scale(1); opacity: 0; }
+}
+
+@media (max-width: 560px) {
+  .snx-toasts { top: 70px; left: 12px; right: 12px; width: auto; }
+  .snx-som { left: 12px; bottom: 12px; width: 42px; height: 42px; border-radius: 13px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .snx-festa, .snx-ripple { display: none !important; }
+  .snx-toast, .snx-pulso, .snx-flash { animation: none !important; }
+  .snx-som, .btn { transition: none !important; }
+}

@@ -91,6 +91,7 @@
         await navigator.clipboard.writeText(hashVisivel);
         if (copiarTexto) copiarTexto.textContent = 'Copiado!';
         avisar('Hash copiado. Cole no PowerShell ou em um verificador.');
+        if (window.SNX_EFEITOS) window.SNX_EFEITOS.tocar('copiar');
         setTimeout(() => { if (copiarTexto) copiarTexto.textContent = 'Copiar hash'; }, 2200);
       } catch {
         const ok = selecionarHash();
@@ -135,13 +136,16 @@
       if (calculado === cfg.hashPortatil.toLowerCase()) {
         verifyStatus.textContent = 'Confere! Este arquivo é exatamente o build oficial do Share Nexus.';
         verifyStatus.classList.remove('erro');
+        if (window.SNX_EFEITOS) window.SNX_EFEITOS.tocar('conectar');
       } else {
         verifyStatus.textContent = 'Não confere. Não execute este arquivo: baixe de novo pelo link oficial deste site.';
         verifyStatus.classList.add('erro');
+        if (window.SNX_EFEITOS) window.SNX_EFEITOS.falhou();
       }
     } catch {
       verifyStatus.textContent = 'Não foi possível ler o arquivo. Tente de novo ou use o PowerShell.';
       verifyStatus.classList.add('erro');
+      if (window.SNX_EFEITOS) window.SNX_EFEITOS.falhou();
     } finally {
       if (inputArquivo) inputArquivo.value = '';
     }
