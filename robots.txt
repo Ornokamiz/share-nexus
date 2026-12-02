@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /404.html
+
+# Site 100% estático. Não há /admin, /login, /wp-admin ou API.

@@ -1,0 +1,42 @@
+# Share Nexus · cabeçalhos de segurança
+# Padrão Cloudflare Pages / Netlify. O GitHub Pages ignora este arquivo;
+# nesse caso valem apenas as metas CSP dentro de cada HTML.
+#
+# Observação: a landing é fechada (connect-src 'none'). A página de
+# transmissão no navegador precisa falar com o servidor de sinalização
+# PeerJS; por isso ela tem uma CSP própria, mais abaixo. Se você não usar
+# a transmissão web, apague /transmitir.html e o bloco correspondente.
+
+/*
+  Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'none'; frame-ancestors 'none'; base-uri 'self'; form-action 'none'; object-src 'none'
+  X-Frame-Options: DENY
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: no-referrer
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=(), interest-cohort=()
+  Strict-Transport-Security: max-age=31536000; includeSubDomains; preload
+  Cross-Origin-Opener-Policy: same-origin
+  Cross-Origin-Resource-Policy: same-origin
+  X-Permitted-Cross-Domain-Policies: none
+
+/index.html
+  Cache-Control: public, max-age=300, must-revalidate
+
+/transmitir.html
+  Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; media-src 'self' blob:; connect-src 'self' https://0.peerjs.com wss://0.peerjs.com; frame-ancestors 'none'; base-uri 'self'; form-action 'none'; object-src 'none'
+  Cache-Control: public, max-age=300, must-revalidate
+
+/styles.css
+  Cache-Control: public, max-age=3600
+  X-Content-Type-Options: nosniff
+
+/app.js
+  Cache-Control: public, max-age=3600
+  X-Content-Type-Options: nosniff
+
+/config.js
+  Cache-Control: public, max-age=300
+  X-Content-Type-Options: nosniff
+
+/vendor/*
+  Cache-Control: public, max-age=31536000, immutable
+  X-Content-Type-Options: nosniff

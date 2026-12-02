@@ -1,0 +1,530 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#05050a" />
+  <meta name="color-scheme" content="dark" />
+  <meta name="referrer" content="no-referrer" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'none'; base-uri 'self'; form-action 'none'; object-src 'none';" />
+  <title>Share Nexus — compartilhe sua tela sem conta (Windows)</title>
+  <meta name="description" content="Compartilhe sua tela de graça, sem conta e sem configurar servidor. Modo LAN direto e online entre Brasil e Portugal. Windows 10/11, portátil com hash SHA-256 verificável." />
+  <meta property="og:title" content="Share Nexus — compartilhe sua tela sem conta" />
+  <meta property="og:description" content="LAN direta ou online Brasil ↔ Portugal. Um código, zero cadastro e nenhum IP na tela. Windows 10/11." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://ornokamizz.github.io/share-nexus/" />
+  <link rel="canonical" href="https://ornokamizz.github.io/share-nexus/" />
+  <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="styles.css" />
+  <script src="config.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <svg class="sprite" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12m0 0 4.5-4.5M12 15l-4.5-4.5M4 20h16"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 21s7-4.2 7-10V5.5L12 3 5 5.5V11c0 5.8 7 10 7 10Z"/><path d="m9 12 2 2 4-4"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="10" rx="2.5"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></symbol>
+    <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c-3 3.6-3 14.4 0 18M12 3c3 3.6 3 14.4 0 18"/></symbol>
+    <symbol id="i-monitor" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="13" rx="2.5"/><path d="M8 21h8M12 17v4"/></symbol>
+    <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 20c.6-3.4 2.7-5.2 5.5-5.2s4.9 1.8 5.5 5.2"/><circle cx="17" cy="9" r="2.6"/><path d="M16 14.6c2.5.2 4.1 1.9 4.6 4.9"/></symbol>
+    <symbol id="i-zap" viewBox="0 0 24 24"><path d="M13 2 4.5 13.5H11l-1 8.5L19.5 10H13V2Z"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2.5"/><path d="M5 15V6a2 2 0 0 1 2-2h8"/></symbol>
+    <symbol id="i-external" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9"/><path d="M18 14v5a1.5 1.5 0 0 1-1.5 1.5h-10A1.5 1.5 0 0 1 5 19V9a1.5 1.5 0 0 1 1.5-1.5H11"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 4.5 4.5L19 7"/></symbol>
+    <symbol id="i-wifi" viewBox="0 0 24 24"><path d="M2.5 8.5a15 15 0 0 1 19 0M6 12.5a10 10 0 0 1 12 0M9.5 16.5a5 5 0 0 1 5 0"/><circle cx="12" cy="20" r="1"/></symbol>
+    <symbol id="i-key" viewBox="0 0 24 24"><circle cx="8" cy="15" r="4"/><path d="m11 12 8-8M16 4l4 4M14 6l2 2"/></symbol>
+    <symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 3 2.5 20h19L12 3Z"/><path d="M12 9.5v4.5"/><circle cx="12" cy="17.3" r=".8"/></symbol>
+    <symbol id="i-gauge" viewBox="0 0 24 24"><path d="M4 18a10 10 0 1 1 16 0"/><path d="m12 14 4-4"/><circle cx="12" cy="14" r="1.4"/></symbol>
+    <symbol id="i-chat" viewBox="0 0 24 24"><path d="M4 7.5A2.5 2.5 0 0 1 6.5 5h11A2.5 2.5 0 0 1 20 7.5v7a2.5 2.5 0 0 1-2.5 2.5H13l-4.2 3v-3H6.5A2.5 2.5 0 0 1 4 14.5v-7Z"/><path d="M8.2 9.6h7.6M8.2 12.6h4.6"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="m9 7 9 5-9 5V7Z"/></symbol>
+  </svg>
+
+  <a class="skip" href="#conteudo">Pular para o conteúdo</a>
+
+  <header class="topbar">
+    <a class="brand" href="#topo" aria-label="Share Nexus — início">
+      <span class="brand-mark" aria-hidden="true"><svg class="ico"><use href="#i-chat"/></svg></span>
+      <span>Share <b>Nexus</b></span>
+    </a>
+    <nav class="nav" aria-label="Navegação principal">
+      <a href="#seguranca">Segurança</a>
+      <a href="#recursos">Recursos</a>
+      <a href="#modos">Modos</a>
+      <a href="transmitir.html">Transmitir</a>
+      <a href="#duvidas">Dúvidas</a>
+    </nav>
+    <a class="btn btn-primary btn-small" href="#baixar">
+      <svg class="ico" aria-hidden="true"><use href="#i-download"/></svg>
+      Baixar grátis
+    </a>
+  </header>
+
+  <main id="conteudo">
+    <section class="hero" id="topo">
+      <div class="hero-glow" aria-hidden="true"></div>
+      <div class="wrap hero-grid">
+        <div class="hero-copy">
+          <span class="pill"><i class="pulse" aria-hidden="true"></i> grátis · sem conta · sem configurar servidor</span>
+          <h1>Sua tela na outra ponta,<br /><em>sem conta e sem complicação.</em></h1>
+          <p class="lead">
+            Compartilhe a tela entre Windows na mesma rede (<b>LAN</b>) ou pela internet,
+            inclusive <b>Brasil ↔ Portugal</b>. Um código, zero cadastro e nenhum IP
+            aparecendo na tela.
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-primary btn-lg" href="https://github.com/OrnokamizZ/share-nexus/releases/latest/download/ShareNexus-1.0.0-portable.exe" rel="noopener noreferrer" data-download="portatil">
+              <svg class="ico" aria-hidden="true"><use href="#i-download"/></svg>
+              Baixar para Windows
+              <small data-tamanho-portatil-hero>portátil · 105,5 MB</small>
+            </a>
+            <a class="btn btn-ghost btn-lg" href="#seguranca">
+              <svg class="ico" aria-hidden="true"><use href="#i-shield"/></svg>
+              Ver segurança e hash
+            </a>
+          </div>
+          <p class="hero-note">v<span data-versao>1.0.0</span> · Windows 10/11 x64 · o portátil não precisa de instalação</p>
+          <ul class="checks">
+            <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg> Funciona sem internet no modo LAN</li>
+            <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg> Online por código, sem cadastro</li>
+            <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg> Seu IP não aparece para ninguém</li>
+          </ul>
+        </div>
+
+        <div class="hero-visual">
+          <div class="app-window" role="img" aria-label="Prévia do Share Nexus transmitindo uma tela entre Brasil e Portugal, com duas pessoas na sala e qualidade 720p a 30 fps">
+            <div class="app-bar">
+              <span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span>
+              <span class="app-title">Share Nexus</span>
+              <span class="app-chip"><i></i> ao vivo</span>
+            </div>
+            <div class="app-body">
+              <aside class="app-side">
+                <div class="app-user">
+                  <span class="avatar">A</span>
+                  <div><b>Ana</b><small>anfitriã · Brasil</small></div>
+                </div>
+                <div class="side-label">PESSOAS · 2</div>
+                <div class="person"><span class="avatar small purple">A</span> Ana <i class="dot-live"></i></div>
+                <div class="person"><span class="avatar small green">B</span> Bruno · Portugal</div>
+                <div class="side-spacer"></div>
+                <div class="side-cta"><svg class="ico" aria-hidden="true"><use href="#i-monitor"/></svg> Compartilhar tela</div>
+              </aside>
+              <div class="app-stage">
+                <div class="stage-top">
+                  <span># projeto-final</span>
+                  <span class="quality"><i></i> 720p · 30 fps</span>
+                </div>
+                <div class="screen">
+                  <div class="fake-code" aria-hidden="true">
+                    <div class="code-line"><span class="ln">1</span><span class="kw">const</span> galera = <span class="fn">conectar</span>(<span class="str">'NX-7K2M4-P9XQ1'</span>);</div>
+                    <div class="code-line"><span class="ln">2</span>galera.<span class="fn">compartilharTela</span>({</div>
+                    <div class="code-line"><span class="ln">3</span>&nbsp;&nbsp;modo: <span class="str">'online'</span>,</div>
+                    <div class="code-line"><span class="ln">4</span>&nbsp;&nbsp;de: <span class="str">'Brasil'</span>,</div>
+                    <div class="code-line"><span class="ln">5</span>&nbsp;&nbsp;para: <span class="str">'Portugal'</span>,</div>
+                    <div class="code-line"><span class="ln">6</span>&nbsp;&nbsp;conta: <span class="kw">null</span></div>
+                    <div class="code-line"><span class="ln">7</span>});</div>
+                    <div class="cursor" aria-hidden="true"></div>
+                  </div>
+                  <span class="share-badge"><svg class="ico" aria-hidden="true"><use href="#i-monitor"/></svg> você está compartilhando</span>
+                </div>
+                <div class="stage-tools" aria-hidden="true">
+                  <span class="tool on">Tela</span><span class="tool">Câmera</span><span class="tool">Mic</span>
+                  <span class="tool danger">Parar</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="float-card f-left">
+            <span class="float-ic green"><svg class="ico" aria-hidden="true"><use href="#i-wifi"/></svg></span>
+            <div><b>LAN direta</b><small>mesma rede · sem servidor</small></div>
+          </div>
+          <div class="float-card f-right">
+            <span class="float-ic purple"><svg class="ico" aria-hidden="true"><use href="#i-globe"/></svg></span>
+            <div><b>Brasil ↔ Portugal</b><small>online por código</small></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="trust" aria-label="Resumo de confiança">
+      <div class="wrap trust-grid">
+        <div><b>0</b><span>servidores nossos</span></div>
+        <div><b>0</b><span>cadastros ou logins</span></div>
+        <div><b>0/62</b><span>alertas no build anterior</span></div>
+        <div><b>100%</b><span>estático: nada para invadir</span></div>
+      </div>
+    </section>
+
+    <section class="section" id="seguranca">
+      <div class="wrap">
+        <div class="section-head">
+          <span class="eyebrow">Segurança e transparência</span>
+          <h2>Você não precisa confiar no escuro.</h2>
+          <p>Hash público, análise pública e um site sem backend. Dá para verificar tudo antes de executar o app.</p>
+        </div>
+
+        <div class="security-grid">
+          <article class="panel vt-card">
+            <div class="panel-top">
+              <span class="tag">VirusTotal</span>
+              <span class="tag tag-green" data-deteccoes>0/62</span>
+            </div>
+            <p class="vt-score" aria-hidden="true">0<span>/62</span></p>
+            <h3>0/62 no build anterior.</h3>
+            <p>O relatório público 0/62 é do build anterior. O arquivo deste download é conferido pelo hash SHA-256 ao lado — se bater, é o build oficial atual.</p>
+            <a class="btn btn-ghost btn-small" href="https://www.virustotal.com/gui/file/d5b9af2f0ed48c31c9d36d3bc2244d28bd3391a915e6141a747699c6a6df69f0" target="_blank" rel="noopener noreferrer" data-virustotal>
+              Ver relatório 0/62 (build anterior)
+              <svg class="ico" aria-hidden="true"><use href="#i-external"/></svg>
+            </a>
+          </article>
+
+          <article class="panel hash-card">
+            <div class="panel-top">
+              <h3>Hash oficial SHA-256</h3>
+              <button class="btn btn-primary btn-small" type="button" id="copiar-hash">
+                <svg class="ico" aria-hidden="true"><use href="#i-copy"/></svg>
+                <span id="copiar-hash-texto">Copiar hash</span>
+              </button>
+            </div>
+            <code class="hash" id="sha256">168bce186c3e8c8f843a53e419e79571d31318452e78a8343bd688959621d842</code>
+            <p class="fine">Se o hash do arquivo que você baixou não bater, <b>não execute</b>. Baixe de novo pelo link oficial deste site.</p>
+            <div class="cmd">
+              <span>PowerShell</span>
+              <code>Get-FileHash .\ShareNexus-1.0.0-portable.exe -Algorithm SHA256</code>
+            </div>
+            <p class="fine">
+              <a href="https://github.com/OrnokamizZ/share-nexus/releases/latest/download/SHA256SUMS.txt" rel="noopener noreferrer" data-download="hashes">Baixar SHA256SUMS.txt</a>
+              <span class="sep" aria-hidden="true">·</span>
+              <a href="#baixar">Ver downloads</a>
+            </p>
+            <noscript>
+              <p class="fine">Sem JavaScript: selecione o hash acima e copie com <b>Ctrl+C</b>. O download continua funcionando normalmente.</p>
+            </noscript>
+            <p class="status" id="hash-status" role="status" aria-live="polite"></p>
+            <div class="verify">
+              <div class="verify-row">
+                <input type="file" id="arquivo-exe" accept=".exe" hidden />
+                <button class="btn btn-ghost btn-small" type="button" id="btn-verificar">
+                  <svg class="ico" aria-hidden="true"><use href="#i-shield"/></svg>
+                  Conferir meu arquivo
+                </button>
+                <span class="fine">O cálculo é feito no navegador; nada é enviado.</span>
+              </div>
+              <p class="status" id="verify-status" role="status" aria-live="polite"></p>
+            </div>
+          </article>
+        </div>
+
+        <article class="panel smart-card">
+          <div class="smart-intro">
+            <span class="eyebrow">Windows SmartScreen</span>
+            <h3>O aviso azul não é vírus. É falta de assinatura paga.</h3>
+            <p>
+              Executáveis sem certificado de code signing (que custa caro) mostram o aviso
+              na primeira execução. Se você baixou deste site e o hash confere, siga os
+              três passos.
+            </p>
+          </div>
+          <ol class="smart-steps">
+            <li>
+              <span class="step-num">1</span>
+              <div class="smart-text"><b>Clique em “Mais informações”</b><small>Na tela “O Windows protegeu o seu PC”.</small></div>
+              <div class="mock" aria-hidden="true">
+                <span class="mock-title">O Windows protegeu o seu PC</span>
+                <span class="mock-text">O aplicativo não tem assinatura digital.</span>
+                <span class="mock-link">Mais informações</span>
+              </div>
+            </li>
+            <li>
+              <span class="step-num">2</span>
+              <div class="smart-text"><b>Clique em “Executar assim mesmo”</b><small>Confira se o app é o Share Nexus antes de continuar.</small></div>
+              <div class="mock" aria-hidden="true">
+                <span class="mock-title">Share Nexus</span>
+                <span class="mock-text">Editor: desconhecido</span>
+                <span class="mock-btn primary">Executar assim mesmo</span>
+              </div>
+            </li>
+            <li>
+              <span class="step-num">3</span>
+              <div class="smart-text"><b>O app abre e pronto</b><small>Só faça isso com o arquivo deste site e com o hash conferido.</small></div>
+              <div class="mock mock-ok" aria-hidden="true">
+                <span class="ok-badge"><svg class="ico"><use href="#i-check"/></svg></span>
+                <span class="mock-title">Share Nexus aberto</span>
+                <span class="mock-text">Nada foi enviado para terceiros.</span>
+              </div>
+            </li>
+          </ol>
+        </article>
+      </div>
+    </section>
+
+    <section class="section section-alt" id="recursos">
+      <div class="wrap">
+        <div class="section-head">
+          <span class="eyebrow">Recursos</span>
+          <h2>O essencial, feito direito.</h2>
+          <p>Sem painel, sem conta e sem instalar um servidor. Só o que importa para mostrar a tela.</p>
+        </div>
+        <div class="cards">
+          <article class="card">
+            <span class="ico-box"><svg class="ico" aria-hidden="true"><use href="#i-users"/></svg></span>
+            <h3>Sem conta, sem login</h3>
+            <p>Nada de e-mail, senha ou cartão. Abriu, criou a sala, compartilhou.</p>
+          </article>
+          <article class="card">
+            <span class="ico-box"><svg class="ico" aria-hidden="true"><use href="#i-lock"/></svg></span>
+            <h3>IPs fora da tela</h3>
+            <p>O app nunca mostra endereços IP. No modo online, o vídeo passa pelo servidor público e ninguém vê o IP do outro.</p>
+          </article>
+          <article class="card">
+            <span class="ico-box"><svg class="ico" aria-hidden="true"><use href="#i-wifi"/></svg></span>
+            <h3>LAN direta</h3>
+            <p>Na mesma rede, a conexão é ponto a ponto: baixa latência e funciona até sem internet.</p>
+          </article>
+          <article class="card">
+            <span class="ico-box"><svg class="ico" aria-hidden="true"><use href="#i-globe"/></svg></span>
+            <h3>Brasil ↔ Portugal</h3>
+            <p>Online por código, de qualquer lugar com internet. Ideal para quem está longe.</p>
+          </article>
+          <article class="card">
+            <span class="ico-box"><svg class="ico" aria-hidden="true"><use href="#i-gauge"/></svg></span>
+            <h3>Qualidade sob controle</h3>
+            <p>1080p a 60 fps, 720p a 30 fps, 480p a 24 fps e um automático leve para redes fracas.</p>
+          </article>
+          <article class="card">
+            <span class="ico-box"><svg class="ico" aria-hidden="true"><use href="#i-alert"/></svg></span>
+            <h3>Botão de emergência</h3>
+            <p>Ctrl+Shift+X para a transmissão e silencia o microfone na hora, de qualquer janela.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="modos">
+      <div class="wrap">
+        <div class="section-head">
+          <span class="eyebrow">Dois modos, um app</span>
+          <h2>Perto ou longe, a sala é sua.</h2>
+          <p>Escolha o modo na hora de criar a sala. O código copia e cola em qualquer conversa.</p>
+        </div>
+        <div class="modes">
+          <article class="mode">
+            <div class="mode-head">
+              <span class="ico-box"><svg class="ico" aria-hidden="true"><use href="#i-wifi"/></svg></span>
+              <span class="tag">LAN</span>
+            </div>
+            <h3>Sala local</h3>
+            <p>Para quem está na mesma casa, escritório ou evento. A conexão é direta entre os computadores.</p>
+            <div class="route" aria-hidden="true">
+              <span class="node">PC A</span>
+              <span class="route-line"></span>
+              <span class="node">PC B</span>
+              <span class="route-note">mesma rede</span>
+            </div>
+            <ul class="mini">
+              <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg> Funciona sem internet</li>
+              <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg> Baixa latência</li>
+              <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg> Permita o firewall só na rede privada</li>
+            </ul>
+          </article>
+
+          <article class="mode">
+            <div class="mode-head">
+              <span class="ico-box"><svg class="ico" aria-hidden="true"><use href="#i-globe"/></svg></span>
+              <span class="tag tag-blue">ONLINE</span>
+            </div>
+            <h3>Sala online</h3>
+            <p>Para qualquer distância. A sala usa um servidor público do Jitsi, sem conta e sem login.</p>
+            <div class="route online" aria-hidden="true">
+              <span class="node">Brasil</span>
+              <span class="route-line"></span>
+              <span class="node">Portugal</span>
+              <span class="route-note">internet</span>
+            </div>
+            <ul class="mini">
+              <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg> Código <code>NX-XXXXX-XXXXX</code></li>
+              <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg> Ninguém vê o IP do outro</li>
+              <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg> Não precisa abrir porta no roteador</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-alt" id="como-funciona">
+      <div class="wrap">
+        <div class="section-head">
+          <span class="eyebrow">Como funciona</span>
+          <h2>Três passos. Nenhum cadastro.</h2>
+        </div>
+        <div class="steps">
+          <article class="step">
+            <span class="step-big" aria-hidden="true">01</span>
+            <h3>Baixe e abra</h3>
+            <p>O portátil roda direto do <code>.exe</code>. Se preferir, use o instalador.</p>
+          </article>
+          <article class="step">
+            <span class="step-big" aria-hidden="true">02</span>
+            <h3>Crie a sala</h3>
+            <p>Escolha LAN ou online. O app gera um código aleatório na hora.</p>
+          </article>
+          <article class="step">
+            <span class="step-big" aria-hidden="true">03</span>
+            <h3>Compartilhe o código</h3>
+            <p>A outra pessoa cola no app e vê a sua tela. Sem link público e sem senha na tela.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="requisitos">
+      <div class="wrap req-grid">
+        <div class="req-copy">
+          <span class="eyebrow">Requisitos</span>
+          <h2>Leve, direto e sem instalação obrigatória.</h2>
+          <p>
+            Feito para Windows comum, sem placa de vídeo dedicada. O modo portátil
+            não pede administrador e pode rodar direto de um pendrive.
+          </p>
+          <div class="req-actions">
+            <a class="btn btn-primary" href="https://github.com/OrnokamizZ/share-nexus/releases/latest/download/ShareNexus-1.0.0-portable.exe" rel="noopener noreferrer" data-download="portatil">
+              <svg class="ico" aria-hidden="true"><use href="#i-download"/></svg>
+              Baixar o portátil
+            </a>
+            <a class="btn btn-ghost" href="#seguranca">Conferir o hash</a>
+          </div>
+        </div>
+        <ul class="req-list">
+          <li>
+            <span class="ico-box"><svg class="ico" aria-hidden="true"><use href="#i-monitor"/></svg></span>
+            <div><b>Windows 10 ou 11</b><small>64 bits (x64)</small></div>
+          </li>
+          <li>
+            <span class="ico-box"><svg class="ico" aria-hidden="true"><use href="#i-download"/></svg></span>
+            <div><b>~110 MB de download</b><small>sem dependências extras</small></div>
+          </li>
+          <li>
+            <span class="ico-box"><svg class="ico" aria-hidden="true"><use href="#i-globe"/></svg></span>
+            <div><b>Internet</b><small>necessária só no modo online</small></div>
+          </li>
+          <li>
+            <span class="ico-box"><svg class="ico" aria-hidden="true"><use href="#i-wifi"/></svg></span>
+            <div><b>Mesma rede</b><small>para o modo local (LAN)</small></div>
+          </li>
+          <li>
+            <span class="ico-box"><svg class="ico" aria-hidden="true"><use href="#i-key"/></svg></span>
+            <div><b>Sem administrador</b><small>no modo portátil</small></div>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section section-alt" id="duvidas">
+      <div class="wrap narrow">
+        <div class="section-head">
+          <span class="eyebrow">Dúvidas</span>
+          <h2>O que costumam perguntar.</h2>
+        </div>
+
+        <details class="faq" open>
+          <summary>É realmente grátis?</summary>
+          <p>Sim. O app é gratuito, não tem conta, assinatura ou anúncio. O modo online usa servidores públicos do Jitsi, sem custo para você.</p>
+        </details>
+        <details class="faq">
+          <summary>Preciso criar conta ou instalar algo?</summary>
+          <p>Não. O portátil roda direto. A outra pessoa também não precisa de conta: só do app e do código da sala.</p>
+        </details>
+        <details class="faq">
+          <summary>Meu IP aparece para quem assiste?</summary>
+          <p>O app nunca mostra endereços IP na tela. No modo online o vídeo passa por um servidor público, então os participantes não veem o IP uns dos outros. No modo LAN os dois computadores precisam se encontrar na rede, mas o endereço não é exibido.</p>
+        </details>
+        <details class="faq">
+          <summary>Por que o Windows mostra um aviso azul?</summary>
+          <p>Porque o executável não tem certificado de assinatura digital, que custa dinheiro e exige cadastro. Se você baixou deste site e o hash SHA-256 confere, clique em <b>Mais informações → Executar assim mesmo</b>.</p>
+        </details>
+        <details class="faq">
+          <summary>Funciona entre Brasil e Portugal?</summary>
+          <p>Funciona. O modo online foi feito para longas distâncias: os dois lados precisam apenas de internet. A qualidade depende da conexão de quem transmite e de quem assiste.</p>
+        </details>
+        <details class="faq">
+          <summary>Preciso abrir portas no roteador?</summary>
+          <p>Não. No modo online a conexão é de saída para um servidor público. No modo local, o Windows pode pedir permissão de firewall para a rede privada — aceite apenas nessa rede.</p>
+        </details>
+        <details class="faq">
+          <summary>Como sei que o download não foi adulterado?</summary>
+          <p>Baixe somente pelos links deste site, confira o <a href="#seguranca">hash SHA-256</a> com o comando mostrado e compare com o relatório público do VirusTotal. Se qualquer coisa não bater, não execute o arquivo.</p>
+        </details>
+      </div>
+    </section>
+
+    <section class="section download-section" id="baixar">
+      <div class="wrap">
+        <div class="download-panel">
+          <span class="eyebrow">Download oficial</span>
+          <h2>Pronto em menos de um minuto.</h2>
+          <p>Escolha o portátil (recomendado) ou o instalador. Sem conta, sem formulário e sem e-mail.</p>
+          <div class="download-actions">
+            <a class="btn btn-primary btn-lg" href="https://github.com/OrnokamizZ/share-nexus/releases/latest/download/ShareNexus-1.0.0-portable.exe" rel="noopener noreferrer" data-download="portatil">
+              <svg class="ico" aria-hidden="true"><use href="#i-download"/></svg>
+              Baixar portátil
+              <small data-tamanho-portatil>105,5 MB</small>
+            </a>
+            <a class="btn btn-ghost btn-lg" href="https://github.com/OrnokamizZ/share-nexus/releases/latest/download/ShareNexus-1.0.0-x64.exe" rel="noopener noreferrer" data-download="instalador">
+              <svg class="ico" aria-hidden="true"><use href="#i-download"/></svg>
+              Instalador .exe
+              <small data-tamanho-instalador>105,7 MB</small>
+            </a>
+          </div>
+          <p class="download-meta">
+            v<span data-versao>1.0.0</span> · Windows 10/11 x64
+            <span class="sep" aria-hidden="true">·</span>
+            <a href="https://github.com/OrnokamizZ/share-nexus/releases/latest/download/SHA256SUMS.txt" rel="noopener noreferrer" data-download="hashes">hashes SHA-256</a>
+            <span class="sep" aria-hidden="true">·</span>
+            <a href="https://github.com/OrnokamizZ/share-nexus" target="_blank" rel="noopener noreferrer" data-repo>GitHub</a>
+          </p>
+          <p class="download-small">O Windows pode exibir o SmartScreen na primeira execução. <a href="#seguranca">Veja como passar em 3 cliques</a>.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="#topo" aria-label="Share Nexus — início">
+          <span class="brand-mark" aria-hidden="true"><svg class="ico"><use href="#i-chat"/></svg></span>
+          <span>Share <b>Nexus</b></span>
+        </a>
+        <p>Compartilhar tela deveria ser simples. Sem conta, sem servidor nosso e sem custo.</p>
+        <span class="tag">site 100% estático</span>
+      </div>
+      <nav class="footer-col" aria-label="Produto">
+        <b>Produto</b>
+        <a href="#recursos">Recursos</a>
+        <a href="#modos">Modos</a>
+        <a href="#como-funciona">Como funciona</a>
+        <a href="transmitir.html">Transmitir no navegador</a>
+        <a href="#baixar">Download</a>
+      </nav>
+      <nav class="footer-col" aria-label="Confiança">
+        <b>Confiança</b>
+        <a href="#seguranca">Segurança</a>
+        <a href="https://www.virustotal.com/gui/file/d5b9af2f0ed48c31c9d36d3bc2244d28bd3391a915e6141a747699c6a6df69f0" target="_blank" rel="noopener noreferrer" data-virustotal>VirusTotal</a>
+        <a href="#seguranca">SHA-256</a>
+        <a href="#duvidas">Dúvidas</a>
+      </nav>
+      <nav class="footer-col" aria-label="Projeto">
+        <b>Projeto</b>
+        <a href="https://github.com/OrnokamizZ/share-nexus" target="_blank" rel="noopener noreferrer" data-repo>GitHub</a>
+        <a href="https://github.com/OrnokamizZ/share-nexus/releases/latest" target="_blank" rel="noopener noreferrer" data-releases>Releases</a>
+        <a href="https://github.com/OrnokamizZ/share-nexus/releases/latest/download/SHA256SUMS.txt" rel="noopener noreferrer" data-download="hashes">Hashes</a>
+      </nav>
+    </div>
+    <div class="wrap footer-bottom">
+      <span>© <span id="ano">2026</span> Share Nexus</span>
+      <span>Sem cookies · sem analytics · sem rastreio</span>
+      <span>Feito para comunidades · Brasil ↔ Portugal</span>
+    </div>
+  </footer>
+</body>
+</html>
