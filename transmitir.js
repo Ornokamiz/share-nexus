@@ -107,12 +107,18 @@
     }
   }
 
-  const temSuporte = Boolean(
-    navigator.mediaDevices &&
-    typeof navigator.mediaDevices.getDisplayMedia === 'function' &&
+  /* Assistir não precisa de getDisplayMedia: no Chrome do celular esse
+     recurso não existe, mas o WebRTC funciona normalmente para receber vídeo. */
+  const temWebRTC = Boolean(
     typeof window.RTCPeerConnection === 'function' &&
     typeof window.Peer === 'function'
   );
+  const podeTransmitir = Boolean(
+    temWebRTC &&
+    navigator.mediaDevices &&
+    typeof navigator.mediaDevices.getDisplayMedia === 'function'
+  );
+  const podeAssistir = temWebRTC;
 
   /* -------------------------------- telas -------------------------------- */
 
@@ -232,7 +238,7 @@
   async function iniciarHost(forcarCodigo) {
     if (estado.papel) return;
     mensagem('');
-    if (!temSuporte) {
+    if (!podeTransmitir) {
       mensagem('Este navegador não deixa compartilhar a tela. Use Chrome, Edge ou Firefox no computador — ou baixe o app.', 'erro');
       return;
     }
@@ -423,7 +429,7 @@
       $('tx-codigo').focus();
       return;
     }
-    if (!temSuporte) {
+    if (!podeAssistir) {
       mensagem('Seu navegador não consegue assistir por aqui. Tente Chrome, Edge, Firefox ou Safari atualizado.', 'erro');
       return;
     }
