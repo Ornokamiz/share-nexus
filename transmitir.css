@@ -250,6 +250,18 @@
   color: #c9ffe8;
 }
 .tx-controle.ativo svg { color: var(--green); }
+.tx-icone {
+  width: 19px; height: 19px; flex: none; display: inline-block;
+  background-color: currentColor;
+  -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat;
+  -webkit-mask-position: center; mask-position: center;
+  -webkit-mask-size: contain; mask-size: contain;
+}
+.tx-icone-tela { -webkit-mask-image: url("icones/tela.png"); mask-image: url("icones/tela.png"); }
+.tx-icone-camera { -webkit-mask-image: url("icones/camera.png"); mask-image: url("icones/camera.png"); }
+.tx-icone-microfone { -webkit-mask-image: url("icones/microfone.png"); mask-image: url("icones/microfone.png"); }
+.tx-icone-som { -webkit-mask-image: url("icones/som.png"); mask-image: url("icones/som.png"); }
+.tx-icone-sair { -webkit-mask-image: url("icones/sair.png"); mask-image: url("icones/sair.png"); }
 .tx-sair { margin-left: auto; }
 .tx-dica-mobile { margin: 12px 0 0; color: #85829a; font-size: 11.5px; line-height: 1.6; }
 .tx-dica-mobile b { color: #cfcbdd; }
