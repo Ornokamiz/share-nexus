@@ -12,9 +12,9 @@ Os `.exe` têm ~105 MB cada e **não cabem** no plano gratuito do Cloudflare Pag
 
 ## Estado atual (já publicado no GitHub)
 
-- Site: <https://ornokamizz.github.io/share-nexus/>
-- Repositório: <https://github.com/OrnokamizZ/share-nexus>
-- Release com os `.exe`: <https://github.com/OrnokamizZ/share-nexus/releases/latest>
+- Site: <https://ornokamiz.github.io/share-nexus/>
+- Repositório: <https://github.com/Ornokamiz/share-nexus>
+- Release com os `.exe`: <https://github.com/Ornokamiz/share-nexus/releases/latest>
 
 O GitHub Pages já está ligado na branch `main` (raiz). Ele **não aplica** o
 arquivo `_headers`; o site continua funcionando e as páginas levam CSP via
@@ -63,12 +63,12 @@ executar se não bater.
 
 ## Passo 2 · Confira `website/config.js` (1 minuto)
 
-O repositório já está configurado para `OrnokamizZ/share-nexus`:
+O repositório já está configurado para `Ornokamiz/share-nexus`:
 
 ```js
-repo:         'https://github.com/OrnokamizZ/share-nexus',
-releases:     'https://github.com/OrnokamizZ/share-nexus/releases/latest',
-downloadBase: 'https://github.com/OrnokamizZ/share-nexus/releases/latest/download/',
+repo:         'https://github.com/Ornokamiz/share-nexus',
+releases:     'https://github.com/Ornokamiz/share-nexus/releases/latest',
+downloadBase: 'https://github.com/Ornokamiz/share-nexus/releases/latest/download/',
 ```
 
 Se mudar de conta ou de nome do repositório, troque nos três lugares.
@@ -107,7 +107,7 @@ Domínio grátis: `https://share-nexus.pages.dev`. Um domínio próprio é opcio
 1. Crie um repositório e envie **o conteúdo de `website/`** para a raiz
    (ou para `docs/`).
 2. **Settings → Pages → Source: Deploy from a branch** → `main` / `/ (root)`.
-3. Acesse `https://OrnokamizZ.github.io/share-nexus/`.
+3. Acesse `https://Ornokamiz.github.io/share-nexus/`.
 
 O GitHub Pages **ignora `_headers`**. Nesse caso ficam valendo as metas CSP
 dentro de cada HTML (index, 404 e transmissão), mas HSTS, `X-Frame-Options`,
@@ -147,7 +147,7 @@ necessário para a transmissão ao vivo no navegador.
 
 ## Se algo der errado
 
-- **O download abre uma página 404 do GitHub** → `OrnokamizZ` não foi trocado,
+- **O download abre uma página 404 do GitHub** → `Ornokamiz` não foi trocado,
   a release não existe ou o nome do arquivo está diferente.
 - **O hash não bate** → você publicou um arquivo diferente do que está no
   `config.js`. Reenvie o arquivo certo ou atualize o hash; nunca peça para o

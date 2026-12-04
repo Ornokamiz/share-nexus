@@ -6,9 +6,9 @@
 
   const cfg = Object.assign({
     versao: '1.0.0',
-    repo: 'https://github.com/OrnokamizZ/share-nexus',
-    releases: 'https://github.com/OrnokamizZ/share-nexus/releases/latest',
-    downloadBase: 'https://github.com/OrnokamizZ/share-nexus/releases/latest/download/',
+    repo: 'https://github.com/Ornokamiz/share-nexus',
+    releases: 'https://github.com/Ornokamiz/share-nexus/releases/latest',
+    downloadBase: 'https://github.com/Ornokamiz/share-nexus/releases/latest/download/',
     portatil: 'ShareNexus-1.0.0-portable.exe',
     instalador: 'ShareNexus-1.0.0-x64.exe',
     tamanhoPortatil: '105,5 MB',

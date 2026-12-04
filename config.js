@@ -2,7 +2,7 @@
    ------------------------------------------------------------------
    Este é o único arquivo que você precisa editar antes de publicar.
 
-   1. Repositório configurado: OrnokamizZ/share-nexus.
+   1. Repositório configurado: Ornokamiz/share-nexus.
    2. Anexe os .exe em uma release com a tag v1.0.0 (os links usam
       /releases/latest/download/, então a release mais recente vale).
    3. Confira o hash SHA-256 do arquivo que vai distribuir e cole em
@@ -17,9 +17,9 @@ window.NEXUS_SITE = {
   versao: '1.0.0',
 
   /* Repositório e releases */
-  repo: 'https://github.com/OrnokamizZ/share-nexus',
-  releases: 'https://github.com/OrnokamizZ/share-nexus/releases/latest',
-  downloadBase: 'https://github.com/OrnokamizZ/share-nexus/releases/latest/download/',
+  repo: 'https://github.com/Ornokamiz/share-nexus',
+  releases: 'https://github.com/Ornokamiz/share-nexus/releases/latest',
+  downloadBase: 'https://github.com/Ornokamiz/share-nexus/releases/latest/download/',
 
   /* Nomes dos arquivos publicados na release */
   portatil: 'ShareNexus-1.0.0-portable.exe',
