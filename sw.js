@@ -4,7 +4,7 @@
 (() => {
   'use strict';
 
-  const VERSAO = 'share-nexus-v1.1.1';
+  const VERSAO = 'share-nexus-v1.1.2';
   const RAIZ = self.registration.scope;
   const INDICE = new URL('./index.html', RAIZ).href;
   const ARQUIVOS = [
