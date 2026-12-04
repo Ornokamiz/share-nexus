@@ -4,6 +4,11 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="theme-color" content="#05050a" />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="Share Nexus" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png" />
   <title>Transmitir tela no navegador — Share Nexus</title>
   <meta name="description" content="Crie uma sala no navegador e compartilhe tela, câmera e microfone com até 8 pessoas, sem instalar e sem conta. Código de 6 números, no PC ou no celular." />
   <meta name="robots" content="index,follow" />
@@ -157,7 +162,7 @@
           </button>
         </div>
 
-        <p class="tx-dica-mobile">No celular, <b>Tela</b> usa o compartilhamento do sistema (Android 10+). Se o navegador não abrir, use a <b>Câmera</b>.</p>
+        <p class="tx-dica-mobile">No computador, <b>Tela</b> abre o compartilhamento do sistema. No <b>Chrome do Android</b> e no <b>iPhone</b> o navegador não captura a tela &mdash; use a <b>Câmera</b> para aparecer no vídeo.</p>
       </div>
 
       <template id="tx-tile-modelo">
@@ -242,7 +247,7 @@
           <li><b>Conexão direta quando possível.</b> O vídeo vai de navegador para navegador; se a rede bloquear, um relay aberto entra no meio.</li>
           <li><b>Várias telas ao mesmo tempo.</b> Cada pessoa pode ligar tela, câmera e microfone. Os vídeos aparecem em grade.</li>
           <li><b>Sem gravação.</b> Nada fica salvo depois que a sala fecha.</li>
-          <li><b>Celular também compartilha.</b> Assistir funciona em qualquer celular. Compartilhar tela depende do navegador — no Chrome do Android 10+ costuma funcionar; no iPhone, use a câmera ou o app.</li>
+          <li><b>Celular também participa.</b> Assistir, câmera e microfone funcionam nos navegadores atuais. Compartilhar a tela do celular não é possível pelo navegador (Chrome do Android e Safari do iPhone não capturam a tela) — para isso seria preciso um app nativo.</li>
         </ul>
       </div>
     </section>
@@ -263,7 +268,7 @@
         </details>
         <details class="faq">
           <summary>Funciona no celular para compartilhar?</summary>
-          <p>Assistir e usar câmera/microfone funciona nos navegadores atuais. Compartilhar a tela depende do sistema: no Chrome do Android 10 ou mais novo costuma funcionar; no iPhone, o Safari pode não liberar a captura de tela — nesse caso use a câmera ou o app para Windows.</p>
+          <p>Assistir, câmera e microfone funcionam nos navegadores atuais. Compartilhar a tela do celular, não: o Chrome do Android (inclusive o 11) e o Safari do iPhone não oferecem captura de tela para sites. Para transmitir a tela do celular seria necessário um app nativo, como o app para Windows no computador.</p>
         </details>
         <details class="faq">
           <summary>Qual a diferença para o app?</summary>
@@ -322,6 +327,6 @@
   <script src="config.js?v=3"></script>
   <script src="efeitos.js?v=1"></script>
   <script src="vendor/peerjs.min.js"></script>
-  <script src="transmitir.js?v=5"></script>
+  <script src="transmitir.js?v=6"></script>
 </body>
 </html>

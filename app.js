@@ -174,4 +174,11 @@
     }, { rootMargin: '0px 0px -8% 0px', threshold: 0.06 });
     alvos.forEach((el) => observador.observe(el));
   }
+
+  /* PWA: instala pelo navegador no Android/iPhone e abre offline depois. */
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', () => {
+      try { navigator.serviceWorker.register('sw.js').catch(() => {}); } catch {}
+    });
+  }
 })();

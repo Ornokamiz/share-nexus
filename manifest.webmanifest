@@ -1,0 +1,37 @@
+{
+  "name": "Share Nexus — sala de tela, câmera e microfone",
+  "short_name": "Share Nexus",
+  "description": "Crie uma sala no navegador e compartilhe tela, câmera e microfone com até 8 pessoas, sem conta e sem instalação.",
+  "lang": "pt-BR",
+  "dir": "ltr",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "display_override": ["standalone", "minimal-ui"],
+  "orientation": "any",
+  "background_color": "#05050a",
+  "theme_color": "#05050a",
+  "categories": ["utilities", "social"],
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" },
+    { "src": "icons/apple-touch-icon.png", "sizes": "180x180", "type": "image/png", "purpose": "any" }
+  ],
+  "shortcuts": [
+    {
+      "name": "Criar sala no navegador",
+      "short_name": "Criar sala",
+      "description": "Abre a sala de tela, câmera e microfone.",
+      "url": "./transmitir.html",
+      "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192" }]
+    },
+    {
+      "name": "Baixar para Windows",
+      "short_name": "Baixar",
+      "description": "Abre a área de download do app para Windows.",
+      "url": "./index.html#baixar",
+      "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192" }]
+    }
+  ]
+}

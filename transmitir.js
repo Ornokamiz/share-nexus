@@ -163,6 +163,17 @@
     }
   }
 
+  function ehAndroid() {
+    try {
+      return /Android/i.test(navigator.userAgent);
+    } catch {
+      return false;
+    }
+  }
+
+  const avisoTelaAndroid = 'O Chrome do Android não tem compartilhamento de tela pelo navegador. ' +
+    'Para aparecer no vídeo, use a Câmera. Para transmitir a tela do celular seria preciso um app nativo.';
+
   /* -------------------------------- telas -------------------------------- */
 
   function trocarAba(modo) {
@@ -544,6 +555,10 @@
 
   async function alternarTela() {
     if (estado.telaAtiva) { desligarTela(); return; }
+    if (!podeTela && ehAndroid()) {
+      mensagem(avisoTelaAndroid, 'erro');
+      return;
+    }
     try {
       const stream = await capturarTelaStream();
       const track = stream.getVideoTracks()[0];
@@ -567,8 +582,8 @@
       const nome = erro && erro.name;
       if (nome === 'NotAllowedError' || nome === 'AbortError') {
         mensagem('Você cancelou o compartilhamento de tela.');
-      } else if (nome === 'NotSupportedError') {
-        mensagem('Este navegador não deixa compartilhar a tela. No celular, tente a câmera ou o app.', 'erro');
+      } else if (nome === 'NotSupportedError' || ehAndroid()) {
+        mensagem(avisoTelaAndroid, 'erro');
       } else {
         mensagem('Não foi possível capturar a tela. Tente outra janela ou aba.', 'erro');
       }
@@ -882,7 +897,7 @@
     }
     estado.teste = estado.teste || new URLSearchParams(location.search).has('teste');
     estado.papel = 'host';
-    estado.nome = limitarNome(nome);
+    estado.nome = limitarNome(nome || 'Anfitrião');
     estado.qualidade = PRESETS[qualidade] ? qualidade : 'auto';
     estado.encerrando = false;
     estado.codigo = gerarCodigo();
@@ -1297,7 +1312,11 @@
 
     if (!podeTela) {
       const botaoTela = $('btn-tela');
-      if (botaoTela) botaoTela.title = 'Este navegador pode não permitir compartilhar a tela. No celular, tente a câmera.';
+      if (botaoTela) {
+        botaoTela.title = ehAndroid()
+          ? avisoTelaAndroid
+          : 'Este navegador pode não permitir compartilhar a tela. No celular, tente a câmera.';
+      }
     }
 
     const codigo = codigoDaUrl();
